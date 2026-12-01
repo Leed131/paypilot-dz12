@@ -1,0 +1,11 @@
+{
+  "schema": "healer-lab-forecast-v1",
+  "author": "Leed131",
+  "recorded_on": "2026-12-01",
+  "raw_answer": "не знаю",
+  "triage_correct_out_of_6": null,
+  "false_heals_out_of_6": null,
+  "scope": "forecast recorded before new red-build collection and before any healer execution",
+  "source": "participant reply in this conversation",
+  "lab_stage": "L14, six builds"
+}
