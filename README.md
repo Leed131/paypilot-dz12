@@ -1,31 +1,27 @@
-# PayPilot Eval Gate Kit (L13)
+# PayPilot — ДЗ_12: CI Quality Gate + Gate Policy
 
-Кіт лабораторної L13 («Quality gate у GitHub Actions») поверх контуру оцінювання PayPilot (`run_eval.py`).
+Окремий публічний форк кіта L13 для домашнього завдання. Власний контур і набори перенесено з [лабораторного репозиторію](https://github.com/Leed131/paypilot-l12/tree/cd0ac059f8ab20b87c45a3597a03cad9802ef03c). Попередні репозиторії ДЗ не змінюються.
 
-## Швидкий старт локально
+## Стан підготовки
 
-Поруч із цим каталогом мають лежати:
-- `../paypilot-stand` (`sergeytkachenko/paypilot-stand-shared`, коміт `74f1995`)
-- `../l11` (`sergeytkachenko/paypilot-l11-eval` із вашими тестами або тестами з `tests_l11_reference/`)
+Гілка `ci/eval-gate` спочатку виконує безкоштовний smoke: 24 компонентні перевірки, dry-run власних 37 daily-кейсів і перевірку контракту набору. Dry-run показує план майбутніх звернень; реальні модель і суддя на цьому етапі не викликаються. Повний daily буде увімкнено після налаштування секрету нового репозиторію. Наявність smoke ще не означає виконане ДЗ.
 
-```bash
-cp .env.example .env
-docker compose run --rm --entrypoint pytest eval tests -q
-docker compose run --rm eval --dry-run
-docker compose run --rm -e SET=l03 -e GATE=daily -e PROFILE=clean eval
-docker compose run --rm -e SET=l03 -e GATE=daily -e PROFILE=clean -e DEFECTS=D19 eval
-```
+- [Докази й статус критеріїв](docs/gate-evidence.md)
+- [Gate Policy для власного рев'ю](docs/gate-policy.md)
+- [Походження коду, наборів і локальних вимірювань](import_manifest.json)
 
-На macOS / Linux можна також використовувати `Makefile`: `make dry-run`, `make eval SET=l03`, `make compare A=... B=...`.
+## Власні дані
 
-## Структура та інтеграція в CI
+Daily: `SET=l03`, `GATE=daily`, `PROFILE=clean`, 37 кейсів, `set_hash=bef6e937ed2d`, без судді та `runs: 5`. Власні unit-тести L11: 6 manual + 26 generated. Release: 6 кейсів, `set_hash=8cddab59b23b`, локальний `qwen2.5:7b`.
 
-- `.github/workflows/eval-gate.yml` — двошаровий workflow (`daily` на PR, `release` на `workflow_dispatch` / `push` у `release`, залежний `deploy`).
-- `scripts/ci_bootstrap_stand.sh` — піднімає стенд і тести L11 у GitHub Actions.
-- `reports/run-*.json` та `reports/traces/` — звіти прогонів із шістьма полями порівнянності (`prompt_version`, `set_hash`, `profile`, `judge_model`, `rubric_version`, `elapsed`) і трейсами кейсів.
-- `evals/gate_reference/` — запасний еталонний пакет (`report-green.json`, `report-red.json`, `report-release.json`, `eval-gate.yml`, `gate-policy.reference.md`).
-- `ci-quality-gate.template.md` — шаблон артефакту L13 (Частина A → `docs/gate-evidence.md`, Частина B → `docs/gate-policy.md`).
+Збережені локальні daily/release JSON — незмінені справжні результати лабораторної 2026-12-01, а не нові запуски цього форка. Перенесений core, набори й закріплені рушії відповідають виміряним джерелам. Нові CI-прогони, захист main та D19-PR належатимуть цьому репозиторію і будуть зазначені окремо.
 
-## Release-шар і права доступу
+## Відтворення в CI
 
-На безкоштовному тарифі GitHub захист гілки працює в публічному репозиторії. З міркувань безпеки не підключайте `self-hosted` runner до публічного репозиторію: релізний прогін із локальним суддею (`JUDGE_BACKEND=ollama JUDGE_MODEL=qwen2.5:7b`) виконуйте локально в периметрі (`make release`), а в публічному CI використовуйте `workflow_dispatch` (`layer=release`) із залежним job'ом `deploy` (`needs: release`). У приватному репозиторії організації `release` запускається на `runs-on: self-hosted`.
+Workflow закріплює stand `74f1995ca8e8e64e4526e374535c2c4e71a2bde1` та власні тести L11 `f5ef08fa215d369603116328000729d10cebba82`. Ізольований stand не публікує host-порти. Ключ агента зберігається лише в Actions secret `OPENROUTER_API_KEY`; `.env` і ключі не комітяться.
+
+Release запускається вручну або з гілки `release` і перевіряє справжній збережений локальний звіт. Це валідація локального результату, а не повторний виклик Ollama на публічному runner. Наявний release червоний (HUM-001); залежний deploy не має дозволу стартувати. Зовнішніх секретів судді немає.
+
+Публічний fork-PR не отримує repository secrets. Для перевірки ментора підтримується довірена гілка в цьому репозиторії; потрібен доступ collaborator або створення гілки власницею. `pull_request_target` із виконанням недовіреного коду та публічний self-hosted runner не використовуються.
+
+Каталоги `evals/gate_reference/` та `tests_l11_reference/` успадковано з кіта: це довідкові матеріали курсу; власні докази CI й unit-тести беруться з наведених вище джерел.
