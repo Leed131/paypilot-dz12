@@ -1,0 +1,10 @@
+{
+  "path": "sets/l04.jsonl",
+  "case_id": "RET-107",
+  "field": "expected_output",
+  "before": "120",
+  "after": "999",
+  "source_sha256": "f60bfc860f5d2bf2dfc9237aed47e7709ac038c14865510a2218474ea82aa710",
+  "temporary_sha256": "8abfa16d885024a733bf838b406b22eb984127f3c415de4d0fd66166df19d565",
+  "original_reference_unchanged": "fraud_card_not_present | 120"
+}

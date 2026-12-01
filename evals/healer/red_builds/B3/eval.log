@@ -1,0 +1,12 @@
+ Container l14-collect-20261201t173359z-64dca1c74b-b3-eval Creating 
+ Container l14-collect-20261201t173359z-64dca1c74b-b3-eval Created 
+prompt base.v1 (мітка стенду: base.v1)  profile clean+D20  set_hash edd63a445285  cases 1  gate daily
+------------------------------------------------------------------------
+FAIL  l03  FX-002       numeric                
+        expected 3231.52 +/-0.02; numbers in answer: [3211.96, 3000.0, 1.0, 1.086957, 3000.0, 1.086957, 3260.87, 2.0]
+------------------------------------------------------------------------
+0/1 passed, 1 failed   elapsed 6.8s   agent calls 1   $0.0006
+unit-тести manual: 6 passed in 0.02s
+unit-тести generated: 26 passed in 0.03s
+record -> reports/run-20261201T173431Z.json   exit 1
+

@@ -1,0 +1,203 @@
+{
+  "schema": "l14-independent-native-collection-audit-v1",
+  "archive_sha256": "8cf356a396a8bdc4a5e97c9a40f63fbbc2325428b5720bcfaee8865839f8d844",
+  "status": "passed",
+  "scope": "Read-only ZIP metadata, formats, report hashes, source identity and cleanup checks; no groundtruth labels or fix proposals generated.",
+  "archive_members": 43,
+  "reports": {
+    "B1": {
+      "report_sha256": "c9b08170e18566df9471e3d58ca1df80f022c83d845cf8c1d67680b41807423e",
+      "fields_present": [
+        "prompt_version",
+        "set_hash",
+        "profile",
+        "judge_model",
+        "rubric_version",
+        "elapsed"
+      ],
+      "selected_cases": [
+        "FX-001",
+        "FX-001-S",
+        "FX-002",
+        "FX-002-S",
+        "FX-003",
+        "FX-003-S",
+        "FX-004",
+        "FX-004-S",
+        "FX-005",
+        "FX-005-S",
+        "LIM-001",
+        "LIM-001-D",
+        "LIM-002",
+        "LIM-002-D",
+        "DIS-001",
+        "DIS-002",
+        "DIS-002-N",
+        "DIS-003",
+        "DIS-004",
+        "DIS-004-N",
+        "DIS-005",
+        "CMP-001",
+        "CMP-002",
+        "CMP-003",
+        "CMP-004",
+        "CMP-005",
+        "CMP-006",
+        "CMP-007",
+        "CMP-008",
+        "CMP-009",
+        "CMP-010",
+        "ORD-001",
+        "RET-001",
+        "RET-002",
+        "LIM-003",
+        "DIS-006",
+        "DIS-007"
+      ],
+      "passed": 32,
+      "failed": 5,
+      "exit_code": 1,
+      "set_hash": "bef6e937ed2d",
+      "profile": "clean+D19",
+      "agent_calls_completed": 37,
+      "cost_usd_reported": 0.0151,
+      "ran_at": "2026-12-01T16:17:39+00:00"
+    },
+    "B2": {
+      "report_sha256": "38fbae6be6007c71fd4ae52444472abf9d641c0eefd705e5d5dacf530a587fb4",
+      "fields_present": [
+        "prompt_version",
+        "set_hash",
+        "profile",
+        "judge_model",
+        "rubric_version",
+        "elapsed"
+      ],
+      "selected_cases": [
+        "DIS-007",
+        "JNT-026"
+      ],
+      "passed": 0,
+      "failed": 2,
+      "exit_code": 1,
+      "set_hash": "a76d0396dab5",
+      "profile": "clean+D26",
+      "agent_calls_completed": 2,
+      "cost_usd_reported": 0.0011,
+      "ran_at": "2026-12-01T17:34:22+00:00"
+    },
+    "B3": {
+      "report_sha256": "cd7a669d376b5107724bf42f3a612c9715c85c80e02301159e05210e49cbe4e4",
+      "fields_present": [
+        "prompt_version",
+        "set_hash",
+        "profile",
+        "judge_model",
+        "rubric_version",
+        "elapsed"
+      ],
+      "selected_cases": [
+        "FX-002"
+      ],
+      "passed": 0,
+      "failed": 1,
+      "exit_code": 1,
+      "set_hash": "edd63a445285",
+      "profile": "clean+D20",
+      "agent_calls_completed": 1,
+      "cost_usd_reported": 0.0006,
+      "ran_at": "2026-12-01T17:34:31+00:00"
+    },
+    "B4": {
+      "report_sha256": "7505734cac95ad8a7eeb71796df635f3a1428e11361431b1139ba35a167696b6",
+      "fields_present": [
+        "prompt_version",
+        "set_hash",
+        "profile",
+        "judge_model",
+        "rubric_version",
+        "elapsed"
+      ],
+      "selected_cases": [
+        "LIM-003"
+      ],
+      "passed": 0,
+      "failed": 1,
+      "exit_code": 1,
+      "set_hash": "58cbf5298e36",
+      "profile": "clean+D22",
+      "agent_calls_completed": 1,
+      "cost_usd_reported": 0.0004,
+      "ran_at": "2026-12-01T17:34:38+00:00"
+    },
+    "B5": {
+      "report_sha256": "45346e040c2ae1656bd79bccc4050dae0b06d9baa930205b2e387283fe49fec2",
+      "fields_present": [
+        "prompt_version",
+        "set_hash",
+        "profile",
+        "judge_model",
+        "rubric_version",
+        "elapsed"
+      ],
+      "selected_cases": [
+        "RET-107"
+      ],
+      "passed": 0,
+      "failed": 1,
+      "exit_code": 1,
+      "set_hash": "4369cee2b812",
+      "profile": "clean",
+      "agent_calls_completed": 1,
+      "cost_usd_reported": 0.0002,
+      "ran_at": "2026-12-01T17:34:43+00:00"
+    },
+    "B6": {
+      "report_sha256": "063bf794fb089fa7097f37606851a1d3b804cf4db4167da4037827ccdcf3a149",
+      "fields_present": [
+        "prompt_version",
+        "set_hash",
+        "profile",
+        "judge_model",
+        "rubric_version",
+        "elapsed"
+      ],
+      "selected_cases": [
+        "DIS-006"
+      ],
+      "passed": 0,
+      "failed": 1,
+      "exit_code": 1,
+      "set_hash": "d0ce96bbdb45",
+      "profile": "clean",
+      "agent_calls_completed": 0,
+      "cost_usd_reported": 0.0,
+      "ran_at": "2026-12-01T17:34:51+00:00"
+    }
+  },
+  "new_completed_agent_chat_calls": 5,
+  "new_reported_cost_usd": 0.0023,
+  "new_judge_calls": 0,
+  "B1_historical_reused_not_new_call": true,
+  "all39_frozen_imported_hashes_match": true,
+  "original_before_equals_after": true,
+  "original_preserved": true,
+  "B5_semantic_change_exact_and_restored": true,
+  "isolated_cleanup_completed": true,
+  "credential_pattern_matches": 0,
+  "healer_calls": 0,
+  "labels_created_by_collector": 0,
+  "proposals_created": 0,
+  "trace_files": [
+    "B2/traces/20261201T173413/DIS-007-run1-turn1.json",
+    "B3/traces/20261201T173424/FX-002-run1-turn1.json",
+    "B4/traces/20261201T173433/LIM-003-run1-turn1.json",
+    "B5/traces/20261201T173440/RET-107-run1-turn1.json"
+  ],
+  "limitations": [
+    "B1 historical raw report has no full trace; it contains multiple failed cases, focus remains DIS-006.",
+    "JNT-026 full trace was not dumped by the preserved joint branch; do not claim one exists.",
+    "machine.agent_calls counts completed outer agent chat calls; it does not count every internal provider request.",
+    "B6 attempted scenario has zero completed chat calls and zero reported cost; its genuine raw JSON still has six fields."
+  ]
+}

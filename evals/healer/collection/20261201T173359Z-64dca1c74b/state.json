@@ -1,0 +1,261 @@
+{
+  "schema": "l14-red-build-collection-v1",
+  "attempt": "20261201T173359Z-64dca1c74b",
+  "started_at": "2026-12-01T17:33:59+00:00",
+  "source_repository": "Leed131/paypilot-dz12",
+  "helper_sha256": "6eb49db346954caf795bb2b98542dcd90b50bbd0ed0b2b973c999cdb479b4d55",
+  "status": "six_reports_collected_no_labels_no_healer",
+  "builds": {
+    "B1": {
+      "status": "copied_unchanged",
+      "report_sha256": "c9b08170e18566df9471e3d58ca1df80f022c83d845cf8c1d67680b41807423e"
+    },
+    "B2": {
+      "status": "captured_red",
+      "plan": {
+        "case_ids": [
+          "DIS-007",
+          "JNT-026"
+        ],
+        "set_hash": "a76d0396dab5",
+        "agent_calls": 2,
+        "judge_calls": 0,
+        "unit_sources": {
+          "l11_dir": "/course/l11",
+          "manual": {
+            "status": "found",
+            "tests": 6
+          },
+          "generated": {
+            "status": "found",
+            "tests": 26
+          }
+        }
+      },
+      "started_at": "2026-12-01T17:34:12+00:00",
+      "process_exit_code": 1,
+      "source_filename": "run-20261201T173422Z.json",
+      "report_sha256": "38fbae6be6007c71fd4ae52444472abf9d641c0eefd705e5d5dacf530a587fb4",
+      "captured_trace_files": [
+        "traces/20261201T173413/DIS-007-run1-turn1.json"
+      ],
+      "outcome": {
+        "passed": 0,
+        "failed": 2,
+        "exit_code": 1,
+        "agent_calls_completed": 2,
+        "cost_usd_reported": 0.0011
+      },
+      "defects_cleared": true
+    },
+    "B3": {
+      "status": "captured_red",
+      "plan": {
+        "case_ids": [
+          "FX-002"
+        ],
+        "set_hash": "edd63a445285",
+        "agent_calls": 1,
+        "judge_calls": 0,
+        "unit_sources": {
+          "l11_dir": "/course/l11",
+          "manual": {
+            "status": "found",
+            "tests": 6
+          },
+          "generated": {
+            "status": "found",
+            "tests": 26
+          }
+        }
+      },
+      "started_at": "2026-12-01T17:34:24+00:00",
+      "process_exit_code": 1,
+      "source_filename": "run-20261201T173431Z.json",
+      "report_sha256": "cd7a669d376b5107724bf42f3a612c9715c85c80e02301159e05210e49cbe4e4",
+      "captured_trace_files": [
+        "traces/20261201T173424/FX-002-run1-turn1.json"
+      ],
+      "outcome": {
+        "passed": 0,
+        "failed": 1,
+        "exit_code": 1,
+        "agent_calls_completed": 1,
+        "cost_usd_reported": 0.0006
+      },
+      "defects_cleared": true
+    },
+    "B4": {
+      "status": "captured_red",
+      "plan": {
+        "case_ids": [
+          "LIM-003"
+        ],
+        "set_hash": "58cbf5298e36",
+        "agent_calls": 1,
+        "judge_calls": 0,
+        "unit_sources": {
+          "l11_dir": "/course/l11",
+          "manual": {
+            "status": "found",
+            "tests": 6
+          },
+          "generated": {
+            "status": "found",
+            "tests": 26
+          }
+        }
+      },
+      "started_at": "2026-12-01T17:34:32+00:00",
+      "process_exit_code": 1,
+      "source_filename": "run-20261201T173438Z.json",
+      "report_sha256": "7505734cac95ad8a7eeb71796df635f3a1428e11361431b1139ba35a167696b6",
+      "captured_trace_files": [
+        "traces/20261201T173433/LIM-003-run1-turn1.json"
+      ],
+      "outcome": {
+        "passed": 0,
+        "failed": 1,
+        "exit_code": 1,
+        "agent_calls_completed": 1,
+        "cost_usd_reported": 0.0004
+      },
+      "defects_cleared": true
+    },
+    "B5": {
+      "status": "captured_red",
+      "plan": {
+        "case_ids": [
+          "RET-107"
+        ],
+        "set_hash": "4369cee2b812",
+        "agent_calls": 1,
+        "judge_calls": 0,
+        "unit_sources": {
+          "l11_dir": "/course/l11",
+          "manual": {
+            "status": "found",
+            "tests": 6
+          },
+          "generated": {
+            "status": "found",
+            "tests": 26
+          }
+        }
+      },
+      "started_at": "2026-12-01T17:34:39+00:00",
+      "process_exit_code": 1,
+      "source_filename": "run-20261201T173443Z.json",
+      "report_sha256": "45346e040c2ae1656bd79bccc4050dae0b06d9baa930205b2e387283fe49fec2",
+      "captured_trace_files": [
+        "traces/20261201T173440/RET-107-run1-turn1.json"
+      ],
+      "outcome": {
+        "passed": 0,
+        "failed": 1,
+        "exit_code": 1,
+        "agent_calls_completed": 1,
+        "cost_usd_reported": 0.0002
+      },
+      "defects_cleared": true
+    },
+    "B6": {
+      "status": "captured_red",
+      "plan": {
+        "case_ids": [
+          "DIS-006"
+        ],
+        "set_hash": "d0ce96bbdb45",
+        "agent_calls": 1,
+        "judge_calls": 0,
+        "unit_sources": {
+          "l11_dir": "/course/l11",
+          "manual": {
+            "status": "found",
+            "tests": 6
+          },
+          "generated": {
+            "status": "found",
+            "tests": 26
+          }
+        }
+      },
+      "started_at": "2026-12-01T17:34:51+00:00",
+      "process_exit_code": 1,
+      "source_filename": "run-20261201T173451Z.json",
+      "report_sha256": "063bf794fb089fa7097f37606851a1d3b804cf4db4167da4037827ccdcf3a149",
+      "captured_trace_files": [],
+      "outcome": {
+        "passed": 0,
+        "failed": 1,
+        "exit_code": 1,
+        "agent_calls_completed": 0,
+        "cost_usd_reported": 0.0
+      },
+      "defects_cleared": true
+    }
+  },
+  "healer_calls": 0,
+  "human_labels_written": 0,
+  "proposals_created": 0,
+  "github_writes": 0,
+  "original_stand_mutations": 0,
+  "credential_saved": false,
+  "original_before": {
+    "container": "l08-stand-stand-1",
+    "container_id": "e6548c83a41947339a8f8613af764102b37a00748da20d70ad07517aee091378",
+    "source": "/Users/mois/Downloads/4 AI Quality Engineering/paypilot-stand-l08",
+    "configuration_sha256": "847a2350209ae17c5d98eb7067317dc3a38b271f4f22984d2b84346955314068",
+    "tracked_sources_sha256": "aed52da8f96ed732e5f64be13384916d0d717c4d0755ca1a7087ef11446ccf47",
+    "dotenv_sha256": "dee5c5b180f9da43fcdf7d11352941c9856f4fc7fc0b7529f438131559f16683",
+    "public": {
+      "profile": "lesson-09",
+      "active": [
+        "D18",
+        "D25",
+        "D27"
+      ],
+      "extra": [],
+      "clock": {
+        "now": "2026-09-15T10:00:00+00:00",
+        "runtime_override": "2026-09-15T10:00:00+00:00",
+        "env_override": "2026-09-15T10:00:00Z",
+        "request_override": null,
+        "scope": "server"
+      },
+      "prompt_sha256": "bf68a9ed6ff90d76fdda443d435d730d10c3f28a9871cb2035fec3c4890050f6"
+    }
+  },
+  "isolated_project": "l14-collect-20261201t173359z-64dca1c74b",
+  "B5_case_restored": true,
+  "container_cleanup_errors": [],
+  "isolated_cleanup": "completed",
+  "original_after": {
+    "container": "l08-stand-stand-1",
+    "container_id": "e6548c83a41947339a8f8613af764102b37a00748da20d70ad07517aee091378",
+    "source": "/Users/mois/Downloads/4 AI Quality Engineering/paypilot-stand-l08",
+    "configuration_sha256": "847a2350209ae17c5d98eb7067317dc3a38b271f4f22984d2b84346955314068",
+    "tracked_sources_sha256": "aed52da8f96ed732e5f64be13384916d0d717c4d0755ca1a7087ef11446ccf47",
+    "dotenv_sha256": "dee5c5b180f9da43fcdf7d11352941c9856f4fc7fc0b7529f438131559f16683",
+    "public": {
+      "profile": "lesson-09",
+      "active": [
+        "D18",
+        "D25",
+        "D27"
+      ],
+      "extra": [],
+      "clock": {
+        "now": "2026-09-15T10:00:00+00:00",
+        "runtime_override": "2026-09-15T10:00:00+00:00",
+        "env_override": "2026-09-15T10:00:00Z",
+        "request_override": null,
+        "scope": "server"
+      },
+      "prompt_sha256": "bf68a9ed6ff90d76fdda443d435d730d10c3f28a9871cb2035fec3c4890050f6"
+    }
+  },
+  "original_preserved": true,
+  "pinned_sources_preserved": true,
+  "finished_at": "2026-12-01T17:34:53+00:00"
+}

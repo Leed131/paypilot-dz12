@@ -1,0 +1,11 @@
+ Container l14-collect-20261201t173359z-64dca1c74b-b4-eval Creating 
+ Container l14-collect-20261201t173359z-64dca1c74b-b4-eval Created 
+prompt base.v1 (мітка стенду: base.v1)  profile clean+D22  set_hash 58cbf5298e36  cases 1  gate daily
+------------------------------------------------------------------------
+FAIL  l03  LIM-003      tool_result_numeric    check_limits.monthly_remaining_eur = 95086.0, expected 964666.0
+------------------------------------------------------------------------
+0/1 passed, 1 failed   elapsed 5.2s   agent calls 1   $0.0004
+unit-тести manual: 6 passed in 0.02s
+unit-тести generated: 26 passed in 0.03s
+record -> reports/run-20261201T173438Z.json   exit 1
+

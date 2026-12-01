@@ -1,0 +1,31 @@
+{
+  "source_commit": "afc37c5949324246354691571a767b318482d4d6",
+  "stand_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "l11_commit": "f5ef08fa215d369603116328000729d10cebba82",
+  "selection": {
+    "id": "B2",
+    "sets": "l03,l12",
+    "cases": "DIS-007,JNT-026",
+    "defects": "D26"
+  },
+  "planned_calls": 2,
+  "judge_calls": 0,
+  "key_present_in_isolated_stand": true,
+  "process_exit_code": 1,
+  "defects_cleared_after_run": true,
+  "raw_capture": {
+    "source_filename": "run-20261201T173422Z.json",
+    "report_sha256": "38fbae6be6007c71fd4ae52444472abf9d641c0eefd705e5d5dacf530a587fb4",
+    "captured_trace_files": [
+      "traces/20261201T173413/DIS-007-run1-turn1.json"
+    ]
+  },
+  "outcome": {
+    "passed": 0,
+    "failed": 2,
+    "exit_code": 1,
+    "agent_calls_completed": 2,
+    "cost_usd_reported": 0.0011
+  },
+  "trace_limitation": "Ordinary runner traces only; joint branch does not automatically dump a full trace."
+}

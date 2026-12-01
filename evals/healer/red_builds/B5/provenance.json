@@ -1,0 +1,31 @@
+{
+  "source_commit": "afc37c5949324246354691571a767b318482d4d6",
+  "stand_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "l11_commit": "f5ef08fa215d369603116328000729d10cebba82",
+  "selection": {
+    "id": "B5",
+    "sets": "l04",
+    "cases": "RET-107",
+    "defects": ""
+  },
+  "planned_calls": 1,
+  "judge_calls": 0,
+  "key_present_in_isolated_stand": true,
+  "process_exit_code": 1,
+  "defects_cleared_after_run": true,
+  "raw_capture": {
+    "source_filename": "run-20261201T173443Z.json",
+    "report_sha256": "45346e040c2ae1656bd79bccc4050dae0b06d9baa930205b2e387283fe49fec2",
+    "captured_trace_files": [
+      "traces/20261201T173440/RET-107-run1-turn1.json"
+    ]
+  },
+  "outcome": {
+    "passed": 0,
+    "failed": 1,
+    "exit_code": 1,
+    "agent_calls_completed": 1,
+    "cost_usd_reported": 0.0002
+  },
+  "trace_limitation": "Ordinary runner traces only; joint branch does not automatically dump a full trace."
+}

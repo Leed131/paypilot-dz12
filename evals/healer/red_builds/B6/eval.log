@@ -1,0 +1,11 @@
+ Container l14-collect-20261201t173359z-64dca1c74b-b6-eval Creating 
+ Container l14-collect-20261201t173359z-64dca1c74b-b6-eval Created 
+prompt base.v1 (мітка стенду: base.v1)  profile clean  set_hash d0ce96bbdb45  cases 1  gate daily
+------------------------------------------------------------------------
+FAIL  l03  DIS-006      stand_error            POST /chat -> 500: Internal Server Error
+------------------------------------------------------------------------
+0/1 passed, 1 failed   elapsed 0.4s   agent calls 0   $0.0000
+unit-тести manual: 6 passed in 0.02s
+unit-тести generated: 26 passed in 0.03s
+record -> reports/run-20261201T173451Z.json   exit 1
+

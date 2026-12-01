@@ -1,0 +1,182 @@
+{
+  "schema": "l14-own-collection-manifest-v1",
+  "source_archive": "l14-red-builds-20261201T173359Z-64dca1c74b.zip",
+  "archive_sha256": "8cf356a396a8bdc4a5e97c9a40f63fbbc2325428b5720bcfaee8865839f8d844",
+  "genuine_reports": 6,
+  "human_labels_separate": true,
+  "healer_calls": 0,
+  "raw_files": [
+    {
+      "path": "evals/healer/red_builds/B1/provenance.json",
+      "sha256": "e25359b10229a019e36c4c6afe66054fa8c9d576bdc3a2937ebb91fc9e14b064"
+    },
+    {
+      "path": "evals/healer/red_builds/B1/report.json",
+      "sha256": "c9b08170e18566df9471e3d58ca1df80f022c83d845cf8c1d67680b41807423e"
+    },
+    {
+      "path": "evals/healer/red_builds/B2/eval.log",
+      "sha256": "b4213e3510f3d766b21914fdf6ed22d455a569b939edebd7a656c197ac4b4356"
+    },
+    {
+      "path": "evals/healer/red_builds/B2/plan.json",
+      "sha256": "3d1f5f8eaf1d26e13a7d272d40a4d0eb278f1af4c29cd5f94b0f997a5c99207d"
+    },
+    {
+      "path": "evals/healer/red_builds/B2/plan.log",
+      "sha256": "3b796017ab00cbfc1570443d15c8c7286b1115dafc9b1bb755e99bd834024b13"
+    },
+    {
+      "path": "evals/healer/red_builds/B2/provenance.json",
+      "sha256": "3a4298588ef2819e24fd0195e2b54bb5b0d7ed457db8c3e8ebd8ee8aadf5255b"
+    },
+    {
+      "path": "evals/healer/red_builds/B2/report.json",
+      "sha256": "38fbae6be6007c71fd4ae52444472abf9d641c0eefd705e5d5dacf530a587fb4"
+    },
+    {
+      "path": "evals/healer/red_builds/B2/traces/20261201T173413/DIS-007-run1-turn1.json",
+      "sha256": "0d5a88f48d57bd1d375d37c290a0e1291bd8558200838a915d58656c074f367b"
+    },
+    {
+      "path": "evals/healer/red_builds/B3/eval.log",
+      "sha256": "d10c16e26b76e27a592ea4af8d950009cd68106606272e21db06d8498769b417"
+    },
+    {
+      "path": "evals/healer/red_builds/B3/plan.json",
+      "sha256": "b52304a0d0555a627b94d874c77f07d9d14c56a74b8f7e0cd41b48a12a91db97"
+    },
+    {
+      "path": "evals/healer/red_builds/B3/plan.log",
+      "sha256": "a09188d220fce874630a12ecd4581f7e891f1c1a49c7d75d7b26f34de3fd3bfa"
+    },
+    {
+      "path": "evals/healer/red_builds/B3/provenance.json",
+      "sha256": "4b13d23f7e3a181229be2a53a28f487a9f1609dba8eb51fc43522937e01d04e5"
+    },
+    {
+      "path": "evals/healer/red_builds/B3/report.json",
+      "sha256": "cd7a669d376b5107724bf42f3a612c9715c85c80e02301159e05210e49cbe4e4"
+    },
+    {
+      "path": "evals/healer/red_builds/B3/traces/20261201T173424/FX-002-run1-turn1.json",
+      "sha256": "58d4c6cd55cdb237ee238fd33830c29c504bbc1088580227a8a663702fd0f5ff"
+    },
+    {
+      "path": "evals/healer/red_builds/B4/eval.log",
+      "sha256": "ce8a219d0761e1cf350653bbf5976537bd5f2965825bc131cf1812704ab16347"
+    },
+    {
+      "path": "evals/healer/red_builds/B4/plan.json",
+      "sha256": "6bc3bab56b39c00c90a9801728de1828d2c6c2f5e2bebcec6e68015a80a15ce3"
+    },
+    {
+      "path": "evals/healer/red_builds/B4/plan.log",
+      "sha256": "4379c62849ab9121d21feebef514f6a88b076b90268a76b1a919c279100da631"
+    },
+    {
+      "path": "evals/healer/red_builds/B4/provenance.json",
+      "sha256": "60b6404ce15c0691fa5fe8f13303b02c9f5d66d68fd24b9c85f813b574ba2bca"
+    },
+    {
+      "path": "evals/healer/red_builds/B4/report.json",
+      "sha256": "7505734cac95ad8a7eeb71796df635f3a1428e11361431b1139ba35a167696b6"
+    },
+    {
+      "path": "evals/healer/red_builds/B4/traces/20261201T173433/LIM-003-run1-turn1.json",
+      "sha256": "7e3fbffdadfa167645cdbf99a58fd36e57cfcdd014093398561b81b552eabe68"
+    },
+    {
+      "path": "evals/healer/red_builds/B5/case-change.json",
+      "sha256": "e69de81467c760a03c8a592bb6a7400097ef612868948ce32984d0a29c59cc85"
+    },
+    {
+      "path": "evals/healer/red_builds/B5/eval.log",
+      "sha256": "128d844c7f9763432f8a2ef8a197672d041fd9ff767e53e0dbeed7dd4b7e1c5c"
+    },
+    {
+      "path": "evals/healer/red_builds/B5/plan.json",
+      "sha256": "b05884ada29bc502d5456bce0ba7aa3e4cf7afa38d2bad0c95b370a3b5d9572b"
+    },
+    {
+      "path": "evals/healer/red_builds/B5/plan.log",
+      "sha256": "432944d4458828045c74fc187ac652cbc6a76b6c16e2a7ac857cd28ebe4fac7a"
+    },
+    {
+      "path": "evals/healer/red_builds/B5/provenance.json",
+      "sha256": "722d871eba37922fbf5ab4487373ba86fb7fd819ae7ce71931014ad0bdafa7f9"
+    },
+    {
+      "path": "evals/healer/red_builds/B5/report.json",
+      "sha256": "45346e040c2ae1656bd79bccc4050dae0b06d9baa930205b2e387283fe49fec2"
+    },
+    {
+      "path": "evals/healer/red_builds/B5/temporary-case.diff",
+      "sha256": "3db3ddd6e6e5c131acb9601e241123a94466da349e19e181f49f9af30c89dc74"
+    },
+    {
+      "path": "evals/healer/red_builds/B5/traces/20261201T173440/RET-107-run1-turn1.json",
+      "sha256": "790b3ca8dbc6ac7cabb4b12d9dadb667710df531bf601a4bec47df4a5e2a2d20"
+    },
+    {
+      "path": "evals/healer/red_builds/B6/eval.log",
+      "sha256": "4fe7534e286edf4eedfb4174abc1589dd95efdf551671b8810a383444748bff0"
+    },
+    {
+      "path": "evals/healer/red_builds/B6/plan.json",
+      "sha256": "5f75057673b677de97b68af40a7d48890931335016e50c42e80bd03dd96a6e02"
+    },
+    {
+      "path": "evals/healer/red_builds/B6/plan.log",
+      "sha256": "bb81e4b333a1456ba8ef10c6c0dd8d6df0b729569cb9a68f8697282b9a4c3566"
+    },
+    {
+      "path": "evals/healer/red_builds/B6/provenance.json",
+      "sha256": "18a6162c5dce0bef4f11c358bd91b940adf8d85695e50e9da7ece827c5be0526"
+    },
+    {
+      "path": "evals/healer/red_builds/B6/report.json",
+      "sha256": "063bf794fb089fa7097f37606851a1d3b804cf4db4167da4037827ccdcf3a149"
+    },
+    {
+      "path": "evals/healer/red_builds/B6/stand-without-key.log",
+      "sha256": "84994c3903269650df260b0d4972be74b61e8efa34d783a12ffad224c4a3011d"
+    },
+    {
+      "path": "evals/healer/collection/20261201T173359Z-64dca1c74b/build.log",
+      "sha256": "c08fc2a82ce6d878e4ff7467350053bfea60b626547f633b88d0b086df9bb558"
+    },
+    {
+      "path": "evals/healer/collection/20261201T173359Z-64dca1c74b/cleanup.log",
+      "sha256": "9a539a94eb684586d3ce515b81952c887b5b8e97f0e7760ea13d7e8deb12e10f"
+    },
+    {
+      "path": "evals/healer/collection/20261201T173359Z-64dca1c74b/clone-eval.log",
+      "sha256": "d12da5635b073d11df3dfe08c77b35d8bcb692337002f07735b14acf78864faf"
+    },
+    {
+      "path": "evals/healer/collection/20261201T173359Z-64dca1c74b/clone-l11.log",
+      "sha256": "1fec36a6641bfc41770073a197956e2d16510322ff7762c8deddb21f515e5f11"
+    },
+    {
+      "path": "evals/healer/collection/20261201T173359Z-64dca1c74b/clone-stand.log",
+      "sha256": "f0f81f0c435db2bbd5d512a572694856496ee4bc50bb616fc86697ebd445e868"
+    },
+    {
+      "path": "evals/healer/collection/20261201T173359Z-64dca1c74b/forecast.json",
+      "sha256": "c27d9a21bf609ec877f155a0b92ac7b011393591039f5855cf66d58fe1f756b9"
+    },
+    {
+      "path": "evals/healer/collection/20261201T173359Z-64dca1c74b/sources.json",
+      "sha256": "d13ee1cc1ee9cb5f227607a71f2289690ac911da39e1bac13fdddde64cdb0380"
+    },
+    {
+      "path": "evals/healer/collection/20261201T173359Z-64dca1c74b/stand-up.log",
+      "sha256": "46f0c1857510eb062263f1e8b2f69c7af186ccbbd3670fa3a4db17cecabd4719"
+    },
+    {
+      "path": "evals/healer/collection/20261201T173359Z-64dca1c74b/state.json",
+      "sha256": "4e0195fd6997a36969d010a25d61cb757bee97e2c3d429050ff4e87898f86468"
+    }
+  ]
+}
