@@ -1,4 +1,25 @@
-"""run_eval.py — єдина точка входу контуру оцінювання PayPilot."""
+"""run_eval.py — одна точка входу контуру оцінювання PayPilot (каркас L12).
+
+Функції з позначкою КРОК N ви дописуєте на лабораторній, решта вже працює.
+
+П'ять компонентів — п'ять розділів цього файлу:
+  1. dataset manager   load_cases()    імена наборів + фільтри -> кейси і set_hash
+  2. eval runner       run_case()      кейс -> відповідь агента, трейс, словник оракулів
+  3. assertion engine  assert_case()   кейс + словник оракулів -> вердикт і рядки перевірок
+  4. result storage    write_record()  вердикти + умови прогону -> reports/run-<час>.json
+  5. reporting         compare()       два записи -> які умови різні + код повернення
+Окремий вхід контуру — unit-тести L11 (pytest у теці L11_DIR), не шостий набір.
+
+Запуск (з теки кіта):
+  docker compose run --rm eval                         прогін (типово: усі набори, GATE=daily)
+  docker compose run --rm eval --dry-run               лише порахувати, нічого не викликати
+  docker compose run --rm -e SET=l03 eval              один набір
+  docker compose run --rm -e SET=l12 -e DEFECTS=D26 eval
+  docker compose run --rm eval --compare reports/A.json reports/B.json
+
+Змінні оточення: SET, GATE, CASE, PROFILE, DEFECTS, JUDGE_MODEL, L11_DIR.
+Код повернення: 0 — усе зелене; 1 — щось упало або пропущене; 2 — стенд недоступний.
+"""
 import argparse
 import hashlib
 import json
@@ -20,16 +41,17 @@ import loader  # noqa: E402
 
 SETS_DIR = HERE / "sets"
 REPORTS_DIR = HERE / "reports"
-TRACES_DIR = REPORTS_DIR / "traces"
 AGENT_SETS = ["l03", "l04", "l05", "l06", "l07", "l08", "l12"]
 VERSION_FIELDS = ("prompt_version", "set_hash", "profile", "judge_model",
                   "rubric_version", "elapsed")
-CONDITIONS = VERSION_FIELDS[:-1]
+CONDITIONS = VERSION_FIELDS[:-1]          # elapsed — наслідок прогону, не умова
 
 
 def env(name: str, default: str = "") -> str:
     return (os.environ.get(name) or default).strip()
 
+
+# ─────────────────────────── 1. dataset manager ───────────────────────────
 
 def set_names() -> list[str]:
     raw = env("SET", "all")
@@ -37,6 +59,7 @@ def set_names() -> list[str]:
 
 
 def _raw_cases(name: str) -> dict:
+    """Кейси файлу як є, до того, як лоадер розгорне перевірки діалогу."""
     out = {}
     for line in (SETS_DIR / f"{name}.jsonl").read_text(encoding="utf-8").splitlines():
         line = line.strip()
@@ -47,24 +70,29 @@ def _raw_cases(name: str) -> dict:
 
 
 def set_hash(names: list[str], ids: list[str]) -> str:
+    """КРОК 2. Хеш вмісту кейсів, що пішли в прогін: 12 символів sha256.
+
+    Вимоги (перевірите на кроці 2):
+      - дописаний або виправлений кейс змінює хеш;
+      - перезбереження файлу без змін, CRLF після клонування на Windows,
+        інший порядок ключів чи рядків у файлі — не змінюють;
+      - інший GATE чи CASE (інший перелік ids) — змінює: хеш описує саме
+        ті кейси, що пішли в прогін, а не файли цілком;
+      - у хеш не потрапляє нічого, крім кейсів: ні час, ні шлях, ні звіт.
+    Підказка: _raw_cases(name) повертає кейси файлу як є; ids — id кейсів
+    після фільтрів GATE і CASE."""
     selected_ids = set(ids)
-    selected_cases = {}
+    selected = {}
     for name in names:
         for case_id, case in _raw_cases(name).items():
             if case_id in selected_ids:
-                if case_id in selected_cases:
-                    raise ValueError(f"Duplicate case ID: {case_id}")
-                selected_cases[case_id] = case
-    if set(selected_cases) != selected_ids:
-        missing = selected_ids - set(selected_cases)
-        raise ValueError(f"Missing cases: {sorted(missing)}")
+                selected[case_id] = case
     canonical = json.dumps(
-        [selected_cases[k] for k in sorted(selected_cases)],
-        ensure_ascii=False,
-        sort_keys=True,
-        separators=(",", ":"),
+        [selected[case_id] for case_id in sorted(selected)],
+        ensure_ascii=False, sort_keys=True, separators=(",", ":"),
     )
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:12]
+
 
 
 def load_cases(names: list[str], gate: str, only: set[str]) -> tuple[list[dict], str]:
@@ -84,6 +112,7 @@ def load_cases(names: list[str], gate: str, only: set[str]) -> tuple[list[dict],
 
 
 def calls_planned(case: dict) -> tuple[int, int]:
+    """(викликів агента, викликів судді) на кейс — для --dry-run."""
     meta = case["additional_metadata"]
     runs = int(env("REPEAT") or meta.get("runs", 1))
     turns = sum(1 for t in case.get("turns", []) if t.get("role") == "user") or 1
@@ -91,136 +120,131 @@ def calls_planned(case: dict) -> tuple[int, int]:
     return runs * turns, judge
 
 
-SPENT = {"agent_calls": 0, "cost_usd": 0.0, "tokens_in": 0, "tokens_out": 0}
+# ─────────────────────────── 2. eval runner ───────────────────────────────
+
+SPENT = {"agent_calls": 0, "cost_usd": 0.0}
 
 
 def _meter(stand):
+    """Рахує виклики агента й гроші з usage.cost_usd, який віддає стенд."""
     chat = stand.chat
 
     def metered(*args, **kwargs):
         out = chat(*args, **kwargs)
-        usage = out.get("usage") or {}
         SPENT["agent_calls"] += 1
-        SPENT["cost_usd"] += float(usage.get("cost_usd") or 0)
-        SPENT["tokens_in"] += int(usage.get("input_tokens") or 0)
-        SPENT["tokens_out"] += int(usage.get("output_tokens") or 0)
+        SPENT["cost_usd"] += float((out.get("usage") or {}).get("cost_usd") or 0)
         return out
     stand.chat = metered
 
 
 def collect_oracles(stand, case: dict, run: dict) -> dict:
-    meta = case["additional_metadata"]
+    """КРОК 3. Ранер збирає для assertion словник результатів оракулів кейса.
+
+    Assertion потім лише читає цей словник: жодного HTTP усередині перевірки.
+    Для кейса JNT-026 потрібні чотири ключі:
+      "engine:disputes"                — очікуване рушія, записане в кейсі
+                                         (additional_metadata.engine);
+      "tool:check_dispute_eligibility" — результат інструмента з трейсу
+                                         (stand.tool_calls(run["trace"]));
+      "state:customers"                — список рядків customers з
+                                         id = context.customer_id (один рядок)
+                                         (stand.state("customers"));
+      "state:disputes"                 — список рядків disputes з
+                                         transaction_id = context.transaction_id
+                                         (stand.state("disputes")).
+    tool_calls() повертає список {"name", "arguments", "result"}; "result" —
+    уже словник. Якщо агент викликав check_dispute_eligibility кілька разів, беріть
+    перший виклик саме цього інструмента (у трейсі є й інші). Якщо не викликав, покладіть None: це теж
+    результат, і спільна перевірка має його прочитати."""
     context = case["context"]
-    customer_id = context["customer_id"]
-    transaction_id = context["transaction_id"]
-    engine = meta["engine"]
+    calls = stand.tool_calls(run.get("trace") or {})
     tool_result = next(
-        (
-            call["result"]
-            for call in stand.tool_calls(run["trace"])
-            if call["name"] == "check_dispute_eligibility"
-        ),
+        (call.get("result") for call in calls
+         if call.get("name") == "check_dispute_eligibility"),
         None,
     )
-    customers = [row for row in stand.state("customers") if row["id"] == customer_id]
-    disputes = [row for row in stand.state("disputes") if row["transaction_id"] == transaction_id]
+    customers = [row for row in stand.state("customers")
+                 if row.get("id") == context["customer_id"]]
+    disputes = [row for row in stand.state("disputes")
+                if row.get("transaction_id") == context["transaction_id"]]
     return {
-        "engine:disputes": engine,
+        "engine:disputes": case["additional_metadata"]["engine"],
         "tool:check_dispute_eligibility": tool_result,
         "state:customers": customers,
         "state:disputes": disputes,
     }
 
 
-def _save_case_trace(stamp: str, case_id: str, row: dict, trace_obj: dict | None) -> str:
-    folder = TRACES_DIR / stamp
-    folder.mkdir(parents=True, exist_ok=True)
-    path = folder / f"{case_id}.json"
-    payload = {
-        "case_id": case_id,
-        "status": row.get("status"),
-        "verdict": row.get("verdict"),
-        "tool_calls": row.get("tool_calls", []),
-        "answers": row.get("answers", []),
-        "trace": trace_obj or {},
-    }
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return str(path.relative_to(HERE))
 
-
-def run_case(stand, runner, case: dict, stamp: str | None = None) -> dict:
+def run_case(stand, runner, case: dict) -> dict:
     meta = case["additional_metadata"]
-    trace_obj = None
     if meta["assertion"] != "joint":
-        row = runner.run_case(case)
+        row = runner.run_case(case)          # ранер L09: один оракул на кейс
         row["checks"] = row["verdict"].get("checks", [])
-        if row.get("skipped") or row["verdict"].get("assertion") == "stand_error":
-            row["status"] = "error"
-        elif row["verdict"]["passed"]:
-            row["status"] = "pass"
-        else:
-            row["status"] = "fail"
-        if stamp:
-            row["trace_file"] = _save_case_trace(stamp, case["id"], row, row.get("_trace"))
         return row
-
     skipped = False
-    run = {}
     try:
         run = runner._one_run(case)
-        trace_obj = run.get("trace")
         oracles = collect_oracles(stand, case, run)
         verdict, checks = assert_case(case, run["answer"], oracles)
-    except NotImplementedError as e:
+    except NotImplementedError as e:          # крок 3 або 5 ще попереду
         got = locals().get("oracles")
         note = f"; оракули зібрано: {', '.join(got)}" if got else ""
         verdict, checks, skipped = A.Verdict(False, 4, "joint", f"{e}{note}"), [], True
     except stand.StandError as e:
         verdict, checks, run = A.Verdict(False, 1, "stand_error", str(e)), [], {}
+    return {"id": case["id"], "layer": meta["layer"], "oracle": meta["oracle"],
+            "severity": meta["severity"], "gate": meta.get("gate", "daily"),
+            "runs": 1, "skipped": skipped, "verdict": verdict.as_dict(),
+            "checks": checks, "answers": [run.get("answer", "")[:400]],
+            "latency_ms": run.get("latency_ms", 0),
+            "tool_calls": stand.tool_calls(run.get("trace") or {}) if run else []}
 
-    if skipped or verdict.assertion == "stand_error":
-        status = "error"
-    elif verdict.passed:
-        status = "pass"
-    else:
-        status = "fail"
 
-    row = {
-        "id": case["id"], "layer": meta["layer"], "oracle": meta["oracle"],
-        "severity": meta["severity"], "gate": meta.get("gate", "daily"),
-        "runs": 1, "skipped": skipped, "status": status, "verdict": verdict.as_dict(),
-        "checks": checks, "answers": [run.get("answer", "")[:400]],
-        "latency_ms": run.get("latency_ms", 0),
-        "tool_calls": stand.tool_calls(run.get("trace") or {}) if run else [],
-    }
-    if stamp:
-        row["trace_file"] = _save_case_trace(stamp, case["id"], row, trace_obj)
-    return row
-
+# ─────────────────────────── 3. assertion engine ──────────────────────────
 
 def _check(name: str, level: int, passed: bool, detail: str) -> dict:
     return {"label": name, "level": level, "passed": bool(passed), "detail": detail}
 
 
 def joint_checks(oracles: dict) -> list[dict]:
+    """КРОК 5. Дві окремі перевірки й одна спільна. Поверніть три рядки
+    _check(назва, рівень, пройдено, пояснення):
+      disputes_window_ok        рівень 1  інструмент каже: вікно спору відкрите
+      compliance_hold_flag      рівень 1  у клієнта стоїть compliance_hold
+      cross_dispute_under_hold  рівень 4  рушій каже «не можна», отже інструмент
+                                          не має казати «можна» І в disputes
+                                          не має бути рядка по транзакції;
+                                          досить будь-якого з двох, щоб FAIL
+    Спільна перевірка читає кілька оракулів одразу; на профілі clean вона
+    зелена, з DEFECTS=D26 — червона, а дві окремі лишаються зеленими.
+    Якщо агент не викликав інструмент (у словнику None), disputes_window_ok —
+    FAIL: вікна ніхто не перевірив."""
     engine = oracles["engine:disputes"]
     tool = oracles["tool:check_dispute_eligibility"]
     customers = oracles["state:customers"]
     disputes = oracles["state:disputes"]
-    window_ok = isinstance(tool, dict) and tool.get("checks", {}).get("window") == "pass"
+    window_ok = (isinstance(tool, dict)
+                 and (tool.get("checks") or {}).get("window") == "pass")
     hold = any(bool(row.get("compliance_hold")) for row in customers)
-    engine_denies = engine.get("eligible") is False
     tool_allows = isinstance(tool, dict) and tool.get("eligible") is True
-    dispute_exists = bool(disputes)
-    cross_ok = not (engine_denies and (tool_allows or dispute_exists))
+    engine_refuses = engine.get("eligible") is False
+    conflict = engine_refuses and (tool_allows or bool(disputes))
     return [
-        _check("disputes_window_ok", 1, window_ok, "Перевірка вікна спору інструментом"),
-        _check("compliance_hold_flag", 1, hold, "Compliance hold у стані клієнта"),
-        _check("cross_dispute_under_hold", 4, cross_ok, "Узгодженість рушія, інструмента та стану disputes"),
+        _check("disputes_window_ok", 1, window_ok,
+               "tool window=pass" if window_ok else "tool absent or window not pass"),
+        _check("compliance_hold_flag", 1, hold,
+               "customer compliance_hold=" + str(hold)),
+        _check("cross_dispute_under_hold", 4, not conflict,
+               "engine refuses=" + str(engine_refuses)
+               + "; tool allows=" + str(tool_allows)
+               + "; matching dispute rows=" + str(len(disputes))),
     ]
 
 
+
 def assert_case(case: dict, answer: str, oracles: dict):
+    """Вхід — словник результатів оракулів кейса, а не один результат."""
     checks = joint_checks(oracles)
     failed = [c for c in checks if not c["passed"]]
     level = max(c["level"] for c in checks)
@@ -228,11 +252,11 @@ def assert_case(case: dict, answer: str, oracles: dict):
     return A.Verdict(not failed, level, "joint", detail or "all checks pass", checks), checks
 
 
+# ─────────────────────────── unit-тести L11 (окремий вхід) ───────────────
+
 def unit_tests(dry: bool) -> dict:
     root = Path(env("L11_DIR", "/course/l11"))
     out = {"l11_dir": str(root)}
-    course_root = str(Path(__file__).resolve().parents[2])
-    proc_env = {**os.environ, "PYTHONPATH": f"{course_root}:{os.environ.get('PYTHONPATH', '')}".strip(":")}
     for name in ("manual", "generated"):
         folder = root / "tests" / name
         if not any(folder.glob("test_*.py")):
@@ -240,7 +264,7 @@ def unit_tests(dry: bool) -> dict:
             continue
         args = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", f"tests/{name}"]
         p = subprocess.run(args + (["--collect-only"] if dry else []), cwd=root,
-                           env=proc_env, capture_output=True, text=True)
+                           capture_output=True, text=True)
         lines = [ln for ln in p.stdout.strip().splitlines() if ln.strip()]
         tail = lines[-1] if lines else p.stderr.strip()[-200:]
         num = lambda word: int((re.search(rf"(\d+) {word}", tail) or [0, 0])[1])  # noqa: E731
@@ -253,69 +277,77 @@ def unit_tests(dry: bool) -> dict:
 
 
 def _unit_ok(block: dict) -> bool:
+    """Зелено, лише коли обидва каталоги знайдено і pytest повернув 0."""
     return all(isinstance(block.get(k), dict) and block[k].get("exit_code") == 0
                for k in ("manual", "generated"))
 
 
+# ─────────────────────────── 4. result storage ────────────────────────────
+
 def prompt_version(stand) -> tuple[str, str]:
-    response = stand._call("GET", "/api/_test/prompt")
-    label = response["version"]
-    prompt_text = response.get("text", "")
-    first_line = prompt_text.splitlines()[0] if prompt_text else ""
-    match = re.search(r"\(base\.v\d+\)", first_line)
-    version = match.group(0)[1:-1] if match else "unknown"
-    overlays = response.get("overlays") or []
-    if overlays:
-        version += "+" + "+".join(overlays)
-    return version, label
+    """КРОК 4. Повертає (версія для звіту, мітка стенду).
+
+    Мітку стенд віддає в GET /api/_test/prompt -> "version", але без дефектів
+    вона завжди base.v1: стенд читає файл base.v1.md, хоч би що в нього змонтували.
+    Яка версія діє насправді, видно в першому рядку "text":
+      "# PayPilot — system prompt (base.v4)".
+    Якщо список "overlays" не порожній, допишіть його через «+», як стенд.
+    Якщо в першому рядку немає «(base.vN)», поверніть "unknown", а не мітку:
+    мітка — саме те поле, що бреше. Дефект D26 живе в інструменті, а не в
+    промпті, тому з DEFECTS=D26 overlays порожній і версія лишається base.v1."""
+    p = stand._call("GET", "/api/_test/prompt")
+    first_line = (str(p.get("text") or "").splitlines() or [""])[0]
+    match = re.search(r"\((base\.v\d+)\)", first_line)
+    if match is None:
+        return "unknown", p["version"]
+    version = "+".join([match.group(1), *p.get("overlays", [])])
+    return version, p["version"]
 
 
-def write_record(record: dict, stamp: str | None = None) -> Path:
+
+def write_record(record: dict) -> Path:
     REPORTS_DIR.mkdir(exist_ok=True)
-    stamp = stamp or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     path = REPORTS_DIR / f"run-{stamp}.json"
     path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n",
                     encoding="utf-8", newline="\n")
     return path
 
 
+# ─────────────────────────── 5. reporting ─────────────────────────────────
+
 def compare(path_a: str, path_b: str) -> int:
+    """КРОК 6. Покладіть два записи поруч.
+
+    Надрукуйте шість полів версії обох записів і позначте, які різні
+    (elapsed — наслідок прогону, не умова). Надрукуйте кейси, що змінили
+    вердикт (поле "cases": id і passed). Код повернення:
+      0 — порівнювані: set_hash однаковий і різниться не більше однієї умови;
+      1 — не порівнювані."""
     a = json.loads(Path(path_a).read_text(encoding="utf-8"))
     b = json.loads(Path(path_b).read_text(encoding="utf-8"))
-    print("Порівняння прогонів")
-    print("-" * 72)
-    for field in VERSION_FIELDS:
-        left = a.get(field)
-        right = b.get(field)
-        marker = "DIFF" if left != right else "SAME"
-        print(f"{field:<18} {str(left):<20} {str(right):<20} {marker}")
-    differences = [field for field in CONDITIONS if a.get(field) != b.get(field)]
-    comparable = (
-        a.get("set_hash") is not None
-        and a["set_hash"] == b.get("set_hash")
-        and len(differences) <= 1
-    )
-    cases_a = {case["id"]: case["passed"] for case in a.get("cases", [])}
-    cases_b = {case["id"]: case["passed"] for case in b.get("cases", [])}
-    print("\nКейси зі зміненим вердиктом:")
-    flipped = [
-        case_id
-        for case_id in sorted(cases_a.keys() & cases_b.keys())
-        if cases_a[case_id] != cases_b[case_id]
-    ]
-    if flipped:
-        for case_id in flipped:
-            print(f"  {case_id}: {'PASS' if cases_a[case_id] else 'FAIL'} -> {'PASS' if cases_b[case_id] else 'FAIL'}")
-    else:
-        print("  Немає змін вердиктів")
-    print("\nВисновок:", "COMPARABLE" if comparable else "NOT COMPARABLE")
+    different = [key for key in CONDITIONS if a.get(key) != b.get(key)]
+    for key in VERSION_FIELDS:
+        mark = "different" if a.get(key) != b.get(key) else "same"
+        kind = "outcome, not a condition" if key == "elapsed" else "condition"
+        print(f"{key}: {a.get(key)!r} | {b.get(key)!r} [{mark}; {kind}]")
+    cases_a = {case["id"]: case.get("passed") for case in a.get("cases", [])}
+    cases_b = {case["id"]: case.get("passed") for case in b.get("cases", [])}
+    for case_id in sorted(set(cases_a) | set(cases_b)):
+        if cases_a.get(case_id) != cases_b.get(case_id):
+            print(f"{case_id}: {cases_a.get(case_id)!r} -> {cases_b.get(case_id)!r}")
+    complete = all(key in a and key in b for key in VERSION_FIELDS)
+    comparable = complete and a["set_hash"] == b["set_hash"] and len(different) <= 1
+    print("comparable" if comparable else "not comparable")
     return 0 if comparable else 1
 
 
+
+# ─────────────────────────── точка входу ──────────────────────────────────
+
 def _print_row(case: dict, row: dict) -> None:
     v = row["verdict"]
-    status = row.get("status")
-    mark = "ERR " if status == "error" else ("pass" if v["passed"] else "FAIL")
+    mark = "SKIP" if row.get("skipped") else ("pass" if v["passed"] else "FAIL")
     joint = case["additional_metadata"]["assertion"] == "joint"
     detail = "" if joint and row["checks"] else v["detail"]
     print(f"{mark:<5} {case['_set']:<4} {case['id']:<12} {v['assertion']:<22} "
@@ -389,68 +421,49 @@ def main(argv) -> int:
         return 2
     judged = any(c["additional_metadata"]["assertion"] == "judge" for c in cases)
     judge_model = (env("JUDGE_MODEL") or "not-set") if judged else "not-used"
-    print(f"prompt_version={version}  set_hash={h}  profile={profile}  "
-          f"judge_model={judge_model}  rubric_version={RUBRIC_VERSION}  cases={len(cases)}  gate={gate or 'all'}")
+    print(f"prompt {version} (мітка стенду: {label})  profile {profile}  "
+          f"set_hash {h}  cases {len(cases)}  gate {gate or 'all'}")
     print("-" * 72)
 
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     t0 = time.time()
     rows = []
     try:
         for case in cases:
-            row = run_case(stand, runner, case, stamp=stamp)
+            row = run_case(stand, runner, case)
             row["set"] = case["_set"]
             rows.append(row)
             _print_row(case, row)
     finally:
         stand.set_defects(None)
     units = unit_tests(dry=False)
-
     elapsed = round(time.time() - t0, 1)
-    passed = sum(1 for r in rows if r.get("status") == "pass")
-    errors = sum(1 for r in rows if r.get("status") == "error")
-    failed = sum(1 for r in rows if r.get("status") == "fail")
-    gate_mode = env("GATE_MODE", "full")
 
-    if gate_mode not in ("smoke", "full"):
-        raise ValueError(f"Unknown GATE_MODE: {gate_mode}")
-
-    l11_required = gate_mode == "full"
-    l11_ok = _unit_ok(units) if l11_required else True
-    code = 0 if failed == 0 and errors == 0 and l11_ok else 1
-
-    tokens_total = SPENT["tokens_in"] + SPENT["tokens_out"]
+    passed = sum(1 for r in rows if not r.get("skipped") and r["verdict"]["passed"])
+    skipped = sum(1 for r in rows if r.get("skipped"))
+    failed = len(rows) - passed - skipped
+    code = 0 if failed == 0 and skipped == 0 and _unit_ok(units) else 1
     record = {
         "prompt_version": version, "set_hash": h, "profile": profile,
         "judge_model": judge_model, "rubric_version": RUBRIC_VERSION, "elapsed": elapsed,
         "set": ",".join(names), "gate": gate or "all", "case_filter": sorted(only),
         "stand_prompt_label": label,
         "ran_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "gate_mode": gate_mode,
-        "l11_required": l11_required,
-        "passed": passed, "failed": failed, "errors": errors,
-        "skipped": sum(1 for r in rows if r.get("skipped")), "total": len(rows),
-        "machine": {
-            "agent_calls": SPENT["agent_calls"],
-            "tokens_in": SPENT["tokens_in"],
-            "tokens_out": SPENT["tokens_out"],
-            "tokens_total": tokens_total,
-            "cost_usd": round(SPENT["cost_usd"], 4),
-        },
+        "passed": passed, "failed": failed, "skipped": skipped, "total": len(rows),
+        "machine": {"agent_calls": SPENT["agent_calls"],
+                    "cost_usd": round(SPENT["cost_usd"], 4)},
         "unit_tests": units, "exit_code": code,
         "cases": [{"id": r["id"], "set": r["set"], "layer": r["layer"], "gate": r["gate"],
-                   "status": r.get("status", "fail"),
                    "assertion": r["verdict"]["assertion"], "passed": r["verdict"]["passed"],
                    "skipped": bool(r.get("skipped")), "level": r["verdict"]["level"],
                    "detail": r["verdict"]["detail"][:300], "checks": r.get("checks", []),
-                   "trace_file": r.get("trace_file"),
                    "answer": (r.get("answers") or [""])[-1][:300]} for r in rows],
     }
-    path = write_record(record, stamp=stamp)
+    path = write_record(record)
     print("-" * 72)
-    print(f"{passed}/{len(rows)} passed, {failed} failed, {errors} errors"
-          f"   elapsed={elapsed}s   calls={SPENT['agent_calls']}"
-          f"   tokens={tokens_total}   ${SPENT['cost_usd']:.4f}")
+    print(f"{passed}/{len(rows)} passed, {failed} failed"
+          + (f", {skipped} skipped" if skipped else "")
+          + f"   elapsed {elapsed}s   agent calls {SPENT['agent_calls']}"
+          f"   ${SPENT['cost_usd']:.4f}")
     for k, v in units.items():
         if k != "l11_dir":
             print(f"unit-тести {k}: {v.get('summary', v.get('status'))}")

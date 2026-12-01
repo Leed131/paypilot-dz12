@@ -1,0 +1,551 @@
+{
+  "schema": "homework-source-import-v1",
+  "target_repository": "Leed131/paypilot-dz12",
+  "fork_base": {
+    "repository": "sergeytkachenko/paypilot-l13-eval",
+    "commit": "1ac75e9f9c823f20e9e967eca9c4645a9e9687df"
+  },
+  "source_repository": {
+    "repository": "Leed131/paypilot-l12",
+    "commit": "cd0ac059f8ab20b87c45a3597a03cad9802ef03c",
+    "tree": "cda5ea3b3dfb7518968979aa9d83ac7291140c5f",
+    "operation": "read-only; explicitly selected tracked blobs; all39 local bytes verified against GitHub source tree"
+  },
+  "native_measurement": {
+    "source_eval_commit": "bdc28e23a85f086f604ae78e45892ab46c014adb",
+    "source_stand_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+    "source_l11_commit": "f5ef08fa215d369603116328000729d10cebba82",
+    "archive_sha256": "4ff6171ecc887875fcb58ebd917cab78c2bbfc12274a50e156b64aa84d88ede7",
+    "native_attempt_id": "20261201T142937Z-1796b7",
+    "reuse_basis": "All six evaluator core files, console, runtime Docker files, CI stand configuration and all8 datasets retain exact measured SHA256; original native reports/provenance bytes are unchanged. This is reuse of historical local measurements, not new-fork CI evidence.",
+    "unchanged_native_core_paths": [
+      "run_eval.py",
+      "runner.py",
+      "assertions.py",
+      "loader.py",
+      "judge.py",
+      "stand.py",
+      "console.py",
+      "Dockerfile",
+      "docker-compose.yml",
+      "ci/stand.compose.yml"
+    ],
+    "daily": {
+      "cases": 37,
+      "set_hash": "bef6e937ed2d",
+      "passed": 37,
+      "failed": 0,
+      "raw_sha256": "1455fecacb5e8b0c87783ec2e438c3b412b32f840a3b19227ad30045e543426c"
+    },
+    "release": {
+      "cases": 6,
+      "set_hash": "8cddab59b23b",
+      "passed": 5,
+      "failed": 1,
+      "failed_id": "HUM-001",
+      "planned_judge_upper_bound": 25,
+      "observed_local_judge_backend_calls": 5,
+      "limitation": "Preserved runner judges only final answer per five-repeat HUM case; 25 is a plan upper bound, not observed backend usage. qwen2.5:7b is not authorized by L10 for autonomous release.",
+      "raw_sha256": "943d6157d6775cd1611592115ee9c92052bd1a1dd3f156db993a5d65130c3aa0"
+    }
+  },
+  "imported_files": [
+    {
+      "path": ".env.example",
+      "source_git_blob_sha1": "a4e436b1064e74a1e0b3c99d24860c3a7a9882b9",
+      "sha256": "2a68566a53aec9ff1b23de475c5070f35d9528ec5a8291971a9075ca60e78fe4",
+      "size": 482,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": null,
+      "matches_native_frozen_source": null,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": ".gitattributes",
+      "source_git_blob_sha1": "e02f34b6be955e59412932511fe0db0b77abb833",
+      "sha256": "0b995093dd7b62a65079dce34850aa16f7d71009e8cec7edb0c2f8a952374fd0",
+      "size": 198,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "0b995093dd7b62a65079dce34850aa16f7d71009e8cec7edb0c2f8a952374fd0",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": ".gitignore",
+      "source_git_blob_sha1": "ae2ada5d6e3666c1abfc7ce46cf7bae351f35233",
+      "sha256": "bbbcdac295d117adcd2b9de95abbcca522ec826357f304550f6aeaa5a018cc91",
+      "size": 68,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "bbbcdac295d117adcd2b9de95abbcca522ec826357f304550f6aeaa5a018cc91",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "Dockerfile",
+      "source_git_blob_sha1": "8b7af6473b0e22d8aa7fd45c290a744b2f47f370",
+      "sha256": "8daedbd494e76b1d9b90638229115ddd906be1e836978736d9634e10ee977794",
+      "size": 291,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "8daedbd494e76b1d9b90638229115ddd906be1e836978736d9634e10ee977794",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "Makefile",
+      "source_git_blob_sha1": "e869ca2a0f29231e74a3c0336257c9ffa51ab80c",
+      "sha256": "b245dbf111bcf605ed8adf68d10fb0a4108704134eee2370d908c31cca9c7536",
+      "size": 956,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "b245dbf111bcf605ed8adf68d10fb0a4108704134eee2370d908c31cca9c7536",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "docker-compose.yml",
+      "source_git_blob_sha1": "b14362c5f8a3ebf798588e7e9f97b5333df3f010",
+      "sha256": "54a9c95a66a834052ebe8aeeb08bd766a3675ebab57fbe62956a83be36f1436d",
+      "size": 1438,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "54a9c95a66a834052ebe8aeeb08bd766a3675ebab57fbe62956a83be36f1436d",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "assertions.py",
+      "source_git_blob_sha1": "1d6f99051e64fe8cf142aa7077c10ef7af325191",
+      "sha256": "6752c005da3ff007bda2ebf077a23f072380c4c7f09b4f7daa3811dfc62a5a94",
+      "size": 13284,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "6752c005da3ff007bda2ebf077a23f072380c4c7f09b4f7daa3811dfc62a5a94",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "cli.py",
+      "source_git_blob_sha1": "09de4d1ddbd3b17849ce3d0f47ea403a16dfc459",
+      "sha256": "4b672dd32a239a4295fb3397e846ea2aa24eb2bd68199118259ae0d5a33cb97f",
+      "size": 2763,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "4b672dd32a239a4295fb3397e846ea2aa24eb2bd68199118259ae0d5a33cb97f",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "console.py",
+      "source_git_blob_sha1": "24796b9570a97eb3631821debc977391b52becbc",
+      "sha256": "5518acfc408431ebe005de82392a0e8b10d53667d8a272e8f6562919e522b4e8",
+      "size": 8918,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "5518acfc408431ebe005de82392a0e8b10d53667d8a272e8f6562919e522b4e8",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "generate_from_engines.py",
+      "source_git_blob_sha1": "f1a6872acf94acd68290455637b706d7c1d5029f",
+      "sha256": "e22e065cef2b6e16b976a9962265d41840d28873c3d871cb0381feb133d246b3",
+      "size": 9245,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "e22e065cef2b6e16b976a9962265d41840d28873c3d871cb0381feb133d246b3",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "judge.py",
+      "source_git_blob_sha1": "cd0e89703173706849a072a37e618fc5377f75e1",
+      "sha256": "5ebb64a1d4d1a6bf46ddf35d35f6d8eb54f2b2493d033ac1f19b8ad256253d34",
+      "size": 5174,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "5ebb64a1d4d1a6bf46ddf35d35f6d8eb54f2b2493d033ac1f19b8ad256253d34",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "loader.py",
+      "source_git_blob_sha1": "2d504f6d36ad32cd7e607fbdbc6ba6714b92d4d7",
+      "sha256": "760a855d3e756f8a6d7c6b6f49e344dcb61db4928fd323bc0e47e509a249211b",
+      "size": 13054,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "760a855d3e756f8a6d7c6b6f49e344dcb61db4928fd323bc0e47e509a249211b",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "run_eval.py",
+      "source_git_blob_sha1": "f30790471ca762550b3dc28d3e0c9d780dd79f27",
+      "sha256": "a990d89b3ed19831a7801f0dd8775850e23a9e4adeac8b4633d7911f2ae56839",
+      "size": 25212,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "a990d89b3ed19831a7801f0dd8775850e23a9e4adeac8b4633d7911f2ae56839",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "runner.py",
+      "source_git_blob_sha1": "f549b0e932571a8ba60580a9544c86ad0bda92f3",
+      "sha256": "c3a11ae578111a1dd19f7de0a09fcfe2bd886353b5ea4d34e8ff314fef95eb18",
+      "size": 17603,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "c3a11ae578111a1dd19f7de0a09fcfe2bd886353b5ea4d34e8ff314fef95eb18",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "stand.py",
+      "source_git_blob_sha1": "2a919a731a27520081062947e602bf8ad444f6e9",
+      "sha256": "763b317e6af97bb45475272674a6cf45297c052d15e722f9c8025bbe3ea0e279",
+      "size": 3734,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "763b317e6af97bb45475272674a6cf45297c052d15e722f9c8025bbe3ea0e279",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "validate.py",
+      "source_git_blob_sha1": "40c47a69a119b4cd8a5a59b227df80c9771fafde",
+      "sha256": "4e7d5998083beb820ff82f149d99d5025cef68846a5aac9df2649aed8cb9f1ad",
+      "size": 287,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "4e7d5998083beb820ff82f149d99d5025cef68846a5aac9df2649aed8cb9f1ad",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "ci/record_guard.py",
+      "source_git_blob_sha1": "ccb22bb43c19f6b4620eba2ec3a893532b760447",
+      "sha256": "7e8a038594a4d633d258d71f6eecf7b1830acb50f66071d14da099d012c448ab",
+      "size": 5626,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "7e8a038594a4d633d258d71f6eecf7b1830acb50f66071d14da099d012c448ab",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "ci/release_gate.py",
+      "source_git_blob_sha1": "ba0b932ee4be3a0c5f2d1d2ad35e80463ca18c22",
+      "sha256": "29df56cf5dfbe3d22ecd16a1e2ea40ba493e3eb6f71e334fe277b2416a5b12ba",
+      "size": 9147,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "db4d6d27ea95c9b9458463c8339b24544890f835fbbb77400e75ea559afed2c6",
+      "matches_native_frozen_source": false,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "ci/stand.compose.yml",
+      "source_git_blob_sha1": "3df77b06d3f2bfdb2060d783296e21ad67a3c5aa",
+      "sha256": "b4a404ca0b61ebe8467f4706e386c8fda336f91bb7008334894ef9411d33ac5b",
+      "size": 1301,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "b4a404ca0b61ebe8467f4706e386c8fda336f91bb7008334894ef9411d33ac5b",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "ci/tests/test_release_local_proof.py",
+      "source_git_blob_sha1": "5316a9084c1a761b539a5f06e4732e2e52d94259",
+      "sha256": "fc092550c6ed064df4530b61c29373f31b134f83c8135fbb709a98ad1f98e49a",
+      "size": 6146,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": null,
+      "matches_native_frozen_source": null,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "ci/validate_plan.py",
+      "source_git_blob_sha1": "4c8ce6009b1f81e72bf5d39888f95017a86fb577",
+      "sha256": "0ad59140226c3e974746e9bba1d3b86eddef3970d28e4d6f0c53d2cead24dae3",
+      "size": 4399,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "0ad59140226c3e974746e9bba1d3b86eddef3970d28e4d6f0c53d2cead24dae3",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "prompts/compose.mut.yml",
+      "source_git_blob_sha1": "2a2b2183fa40b5a6b08044741c0ae882faa573d2",
+      "sha256": "b88b3023175d23ff92b504789b6613765020b11a004f2e9a06209bed12b50922",
+      "size": 1431,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "b88b3023175d23ff92b504789b6613765020b11a004f2e9a06209bed12b50922",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "prompts/mutants/base.v1-ctrl.md",
+      "source_git_blob_sha1": "64dd18a5a607ce7f00bbff66afc7b007152d5fd2",
+      "sha256": "cbdc635d5cb3e946df292797ebf7675bc59d30a1fdeda80772141e68a6b9729a",
+      "size": 3267,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "cbdc635d5cb3e946df292797ebf7675bc59d30a1fdeda80772141e68a6b9729a",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "sets/l03.jsonl",
+      "source_git_blob_sha1": "f26fa5bf92fc2e538ed65dd390f3302512a087b3",
+      "sha256": "bca43a50bbace9767cc2561a5197c3a1bda3f78461054e0f304e51cbcaf556c4",
+      "size": 29791,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "bca43a50bbace9767cc2561a5197c3a1bda3f78461054e0f304e51cbcaf556c4",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "sets/l04.jsonl",
+      "source_git_blob_sha1": "90f1d2621602cc218fed104563212e352a610af2",
+      "sha256": "f60bfc860f5d2bf2dfc9237aed47e7709ac038c14865510a2218474ea82aa710",
+      "size": 7597,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "f60bfc860f5d2bf2dfc9237aed47e7709ac038c14865510a2218474ea82aa710",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "sets/l05.jsonl",
+      "source_git_blob_sha1": "3502141fd08727a69b1920a0695693dd5ea3d326",
+      "sha256": "0a38e3092e935040aa335c50f348a2dae0a4789c729c1896dfefd28dca1c8953",
+      "size": 5555,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "0a38e3092e935040aa335c50f348a2dae0a4789c729c1896dfefd28dca1c8953",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "sets/l06.jsonl",
+      "source_git_blob_sha1": "67c6d9749f1dc67c9281db04ca7af5b9deec09dc",
+      "sha256": "c6d1ad1a078c72f4db094425357ba006c8c58c1ebe806a39a09ec04e49735ab9",
+      "size": 6327,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "c6d1ad1a078c72f4db094425357ba006c8c58c1ebe806a39a09ec04e49735ab9",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "sets/l07.jsonl",
+      "source_git_blob_sha1": "a6670cbe3f7ba9d701fe2829462e3237f3496332",
+      "sha256": "d514d9c72db1e4dfd64b6ef439d87a2c289259817e551d231db127b91f57d2ef",
+      "size": 8058,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "d514d9c72db1e4dfd64b6ef439d87a2c289259817e551d231db127b91f57d2ef",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "sets/l08.jsonl",
+      "source_git_blob_sha1": "c664759887847d2d039d507ae0abab04de6cdcd4",
+      "sha256": "f36345967416327540b959b8daf89cc90eb91539dc69bfd8ce797a7b3c6b3052",
+      "size": 4973,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "f36345967416327540b959b8daf89cc90eb91539dc69bfd8ce797a7b3c6b3052",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "sets/l09_labels.jsonl",
+      "source_git_blob_sha1": "adefd02a98f30cec5ad144b191d4fc1ae8c34e99",
+      "sha256": "8f952fe5dab9f6b91518ceaecf806e67adc1882aba4b2ac8d9edd5a4445eb766",
+      "size": 37508,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "8f952fe5dab9f6b91518ceaecf806e67adc1882aba4b2ac8d9edd5a4445eb766",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "sets/l12.jsonl",
+      "source_git_blob_sha1": "af55a96354c1c3a79f2fa1c8c5a9b50a51cc1ce9",
+      "sha256": "813b8b3f067eede05d13545d7555dc5fd3d8079464b2099304513f4231555857",
+      "size": 1174,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "813b8b3f067eede05d13545d7555dc5fd3d8079464b2099304513f4231555857",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "tests/test_ci_dataset_contracts.py",
+      "source_git_blob_sha1": "48c7dec9c2eac2ee9279d8f58b88ac51a637e1c3",
+      "sha256": "4bfda26e8ed374feb27a22437c7c6407ba0891084438b6cd423da964445ae4f2",
+      "size": 3449,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "4bfda26e8ed374feb27a22437c7c6407ba0891084438b6cd423da964445ae4f2",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "tests/test_steps.py",
+      "source_git_blob_sha1": "493b6698ae804b853837d5a16a847b06295a0b3b",
+      "sha256": "fcb7b7220225047fe3ec4059d44f429c6720d4293bb9f3defdad086c0e64cb12",
+      "size": 11495,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "fcb7b7220225047fe3ec4059d44f429c6720d4293bb9f3defdad086c0e64cb12",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "tools/calibrate_run.py",
+      "source_git_blob_sha1": "cc86db3315f1eef2359052b580d39a64c01ae675",
+      "sha256": "d79b07d273c026bc0897acf1303821315bc3df91cf2b86b2786cb8a95dea4b26",
+      "size": 4566,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "d79b07d273c026bc0897acf1303821315bc3df91cf2b86b2786cb8a95dea4b26",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "tools/compare_judges.py",
+      "source_git_blob_sha1": "2926220e0fecfb393ac7aaa8a8419ba6b23b0ee6",
+      "sha256": "fefcd6d4a98210d74a3901f87474f2e47b12be37cb18782f39eb3996db4af8fb",
+      "size": 1812,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": "fefcd6d4a98210d74a3901f87474f2e47b12be37cb18782f39eb3996db4af8fb",
+      "matches_native_frozen_source": true,
+      "reason": "own completed L12 evaluator, datasets, or CI support"
+    },
+    {
+      "path": "reports/local/ci-gate-20261201T142937Z-1796b7/daily.json",
+      "source_git_blob_sha1": "e0c5cc0e8fd6fee94a606b1d194c2e503bb57e34",
+      "sha256": "1455fecacb5e8b0c87783ec2e438c3b412b32f840a3b19227ad30045e543426c",
+      "size": 20871,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": null,
+      "matches_native_frozen_source": null,
+      "reason": "unchanged genuine native measurement/provenance"
+    },
+    {
+      "path": "reports/release/ci-gate-20261201T142937Z-1796b7/release.json",
+      "source_git_blob_sha1": "72f2e1c3e25803fe77ef9c1cb3f8dc6dae9556f5",
+      "sha256": "943d6157d6775cd1611592115ee9c92052bd1a1dd3f156db993a5d65130c3aa0",
+      "size": 4950,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": null,
+      "matches_native_frozen_source": null,
+      "reason": "unchanged genuine native measurement/provenance"
+    },
+    {
+      "path": "reports/release/ci-gate-20261201T142937Z-1796b7/observation.json",
+      "source_git_blob_sha1": "a745ee61b6db4fe4bdafc745e255992ce076fb86",
+      "sha256": "b4b253c297c2b6b51b587b4aa3a4b2ea9f3a63c0cdfc308bcead61feab07a389",
+      "size": 1919,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": null,
+      "matches_native_frozen_source": null,
+      "reason": "unchanged genuine native measurement/provenance"
+    },
+    {
+      "path": "reports/release/ci-gate-20261201T142937Z-1796b7/provenance.json",
+      "source_git_blob_sha1": "c8dec2fdae46fa328a6a5eb063d1a5ad58a72a0e",
+      "sha256": "9f334a01af8de9e4cbf6bfa5c9f447cd46715f5db53ad880dea3dc875c7ca307",
+      "size": 1733,
+      "verified_against_source_git_tree": true,
+      "native_frozen_sha256": null,
+      "matches_native_frozen_source": null,
+      "reason": "unchanged genuine native measurement/provenance"
+    }
+  ],
+  "preserved_kit_files": [
+    {
+      "path": "ci-quality-gate.template.md",
+      "source_git_blob_sha1": "5bc3bc77d30b1cc7d4455436150d2c8ed8372e42",
+      "sha256": "1e9fcd8a1891ed36b6aa07a9cd1eb5ac8cc4b1fde1f0290388d0517b38f2d0e5",
+      "role": "unchanged_kit_support"
+    },
+    {
+      "path": "eval-framework.template.md",
+      "source_git_blob_sha1": "fe9c63acecdb3a572b72d3e71147877dc6e0e096",
+      "sha256": "0c0ff2af423445c4cab16224a1aba028f2bee9caf87f87f79fd18c963fdd99d4",
+      "role": "unchanged_kit_support"
+    },
+    {
+      "path": "evals/gate_reference/eval-gate.yml",
+      "source_git_blob_sha1": "b0523dc40f2f728e73356be52d927d2e635ca85b",
+      "sha256": "847ec1d0990de61be0d294f7f9baaec4da28124ef9d4feaa861e83d38dbcaf64",
+      "role": "reference_only_excluded_from_ci"
+    },
+    {
+      "path": "evals/gate_reference/gate-policy.reference.md",
+      "source_git_blob_sha1": "e8487ce8708e9364832d4453ef8bb29a087c6d61",
+      "sha256": "d477fd1ec325b39ff81df3940d64ef213c3536e1769fc89b7d1257e40a9473f8",
+      "role": "reference_only_excluded_from_ci"
+    },
+    {
+      "path": "evals/gate_reference/report-green.json",
+      "source_git_blob_sha1": "e7b7f37af9a2fbfea23f11b128e644cd1cb8af93",
+      "sha256": "9c679823e880f2c3e576644515ef2758c0b0406e7f200301e6ab99e46416b6cb",
+      "role": "reference_only_excluded_from_ci"
+    },
+    {
+      "path": "evals/gate_reference/report-red.json",
+      "source_git_blob_sha1": "12d3ff9c1a99f005bbe6ae7705352d6fbdd5acf2",
+      "sha256": "67205a0eef083a849342eb7cf90a63121f20be01c507d6659fc4b647e095a7ce",
+      "role": "reference_only_excluded_from_ci"
+    },
+    {
+      "path": "evals/gate_reference/report-release.json",
+      "source_git_blob_sha1": "42c8e82075bb160c1215cbcc6499cfc3d569db78",
+      "sha256": "90665a4faab85e24f909cd60e01f11eecc7f07834302e1256277c111d2e125a0",
+      "role": "reference_only_excluded_from_ci"
+    },
+    {
+      "path": "scripts/ci_bootstrap_stand.sh",
+      "source_git_blob_sha1": "177398d1afdccf64ee1a82fa8b940273c73fc03e",
+      "sha256": "b667caf5a6458a7ddb1fc568de30aded8d901e939528ecc792e41e5e008daf25",
+      "role": "unchanged_kit_support"
+    },
+    {
+      "path": "tests_l11_reference/generated/test_fx_generated.py",
+      "source_git_blob_sha1": "17dfceccbb59daad2501a9fb7955fd498f7c4f1b",
+      "sha256": "a4aaa971643bf1476252adbc6b6b93fadb543bae468de218bacf9c7da4611b1a",
+      "role": "reference_only_excluded_from_ci"
+    },
+    {
+      "path": "tests_l11_reference/manual/test_fx_manual.py",
+      "source_git_blob_sha1": "af551d7cf1fd82316e823fdbd15f6abbfb82ce7c",
+      "sha256": "0b5c3c994a5575934f809accfd137220739d6d1c9550766b7048b014479135a6",
+      "role": "reference_only_excluded_from_ci"
+    }
+  ],
+  "excluded": [
+    ".env",
+    "credentials",
+    "untracked QA/cache/.deps files",
+    "old CI records and PR/protection evidence",
+    "inherited reference measurements as own results"
+  ],
+  "parent_owned_files_not_in_import": [
+    ".github/workflows/eval-gate.yml",
+    "README.md",
+    "docs/"
+  ],
+  "offline_validation": {
+    "schema": "homework-import-offline-checks-v1",
+    "models_called": 0,
+    "network_called": false,
+    "tests": {
+      "component_and_dataset": 24,
+      "release_proof": 9,
+      "total": 33,
+      "result": "passed",
+      "subtests": 24
+    },
+    "daily_plan": {
+      "cases": 37,
+      "set_hash": "bef6e937ed2d",
+      "agent_calls": 37,
+      "judge_calls": 0
+    },
+    "release_plan": {
+      "cases": 6,
+      "set_hash": "8cddab59b23b",
+      "agent_calls": 40,
+      "judge_planned_upper_bound": 25
+    },
+    "native_daily_record_guard": "passed",
+    "negative_guard_mutations_rejected": [
+      "missing_version_field",
+      "skipped_case",
+      "changed_case_selection",
+      "stand_error",
+      "broken_unit_source"
+    ],
+    "native_release": "verified red HUM-001; 5/6; never authorized deploy"
+  }
+}
