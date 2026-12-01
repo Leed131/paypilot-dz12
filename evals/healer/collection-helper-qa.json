@@ -1,0 +1,52 @@
+{
+  "schema": "l14-collector-helper-qa-v1",
+  "checked_at": "2026-12-01T17:31:45+00:00",
+  "helper": {
+    "path": "l14-work/implementation/l14_collect_red_builds.py",
+    "sha256": "6eb49db346954caf795bb2b98542dcd90b50bbd0ed0b2b973c999cdb479b4d55",
+    "bytes": 34386
+  },
+  "tests": {
+    "path": "l14-work/tests/test_l14_collect_red_builds.py",
+    "sha256": "1e02dc312d498ca60badb0815d9d484f33d70561ad867025a11336099e8cc1d9",
+    "command": "python3 -m unittest discover -s l14-work/tests -p test_l14_collect_red_builds.py -v",
+    "passed": 12,
+    "failed": 0,
+    "scope": [
+      "rawreport immutability and key rejection beforewriting",
+      "exactRET107semanticmutation",
+      "focusedred/green/error/unit/selection guards",
+      "keylessB6 zero completedchatcalls",
+      "nojudge/duplicateplansguard",
+      "durableintent replay exportonly",
+      "privatecheckpointpermissions",
+      "full offline B1-B6 lifecycle",
+      "unexpectedgreenstop andB5restore despitecleanup timeout",
+      "ZIP excludesruntime/.env"
+    ]
+  },
+  "python39_syntax": "passed",
+  "independent_review": "completed; cleanup timeout blockerfixed and rechecked; no remainingmustfix",
+  "runtime_forecast_contract_confirmed_by_parent": {
+    "commit": "a883de7f8f243b610e133ca7746762b618065f9b",
+    "path": "evals/healer/forecast.json",
+    "raw_answer": "не знаю",
+    "numeric_forecasts": null
+  },
+  "native_execution": false,
+  "real_model_calls": 0,
+  "real_network_calls": 0,
+  "real_docker_calls": 0,
+  "github_writes": 0,
+  "human_labels_or_healer_proposals_created": 0,
+  "frozen": true,
+  "known_runtime_stop_conditions": [
+    "unexpectedgreen",
+    "standpreflightwithoutactualJSON",
+    "runtimeerrorB2-B5",
+    "incorrectsourceorforecast",
+    "source/originalfingerprintchange",
+    "actualkeydetectedinevidence"
+  ],
+  "limitation": "B1 has no historical fulltrace; current joint branch does not automatically dumpJNTfulltrace. B6healthyblankkey startup is checked onlywhenuserruns; failurestopswithoutfabrication."
+}

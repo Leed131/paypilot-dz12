@@ -1,0 +1,53 @@
+{
+  "schema": "l14-official-source-manifest-v1",
+  "source_repository": "sergeytkachenko/paypilot-l14-eval",
+  "pinned_commit": "3fb257426689730589e56e052a4c958f0aac5518",
+  "pinned_tree": "4c3a4d043e82e470735b1d5b8bc932c58e0eb9bf",
+  "source_is_unmodified": true,
+  "files": [
+    {
+      "path": "evals/agent/triage.py",
+      "git_blob_sha1": "014d3845fda6f39d2a5462d1baec8e21d43cb6a5",
+      "source_url": "https://github.com/sergeytkachenko/paypilot-l14-eval/blob/3fb257426689730589e56e052a4c958f0aac5518/evals/agent/triage.py",
+      "bytes": 16535,
+      "sha256": "88bebf0c92389d42dd564a9285964daf367895d8c2f94460375afbc1ad5c8fa3",
+      "role": "executable_source"
+    },
+    {
+      "path": "scripts/heal_report.py",
+      "git_blob_sha1": "4aaa1c4dfdb457925ed547459a47ee695ae8a4ac",
+      "source_url": "https://github.com/sergeytkachenko/paypilot-l14-eval/blob/3fb257426689730589e56e052a4c958f0aac5518/scripts/heal_report.py",
+      "bytes": 5709,
+      "sha256": "2852f2d234da96665b91ecdd3c7f4e99bac14fb6df81d530cf1bbf0d4dc6b9c5",
+      "role": "executable_source"
+    },
+    {
+      "path": ".github/workflows/eval-gate.yml",
+      "git_blob_sha1": "1169ea4710215efaa4e4c1b4a502d1d03230315c",
+      "source_url": "https://github.com/sergeytkachenko/paypilot-l14-eval/blob/3fb257426689730589e56e052a4c958f0aac5518/.github/workflows/eval-gate.yml",
+      "bytes": 3899,
+      "sha256": "46e6d06d7eb5fffc6a950139d60b88647666e9e277dddfe0c46b716006ab0467",
+      "role": "integration_example_only"
+    },
+    {
+      "path": "Makefile",
+      "git_blob_sha1": "cd2a83b56d0248baa7856637cc36d0c488f3998d",
+      "source_url": "https://github.com/sergeytkachenko/paypilot-l14-eval/blob/3fb257426689730589e56e052a4c958f0aac5518/Makefile",
+      "bytes": 1004,
+      "sha256": "6b5c5b5170e423e24962505558a0cf8c3c894a279d2f8eda2148c6df0a388c72",
+      "role": "integration_example_only"
+    }
+  ],
+  "dependencies": "Python standard library only; native default code has up to4 total network attempts (at most3 retries) per LLM request; syntax parsed but nothing executed",
+  "new_l14_specific_tests_in_kit": [],
+  "excluded": [
+    "instructor red_builds.jsonl",
+    "instructor reports/traces",
+    "instructor proposals",
+    "instructor triage/heal results",
+    "instructor score/policy"
+  ],
+  "no_model_calls": true,
+  "no_external_writes": true,
+  "frozen": true
+}
