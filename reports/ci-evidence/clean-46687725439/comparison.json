@@ -1,0 +1,32 @@
+{
+  "prompt_version": {
+    "local": "base.v1",
+    "CI": "base.v1",
+    "matches": true
+  },
+  "set_hash": {
+    "local": "bef6e937ed2d",
+    "CI": "bef6e937ed2d",
+    "matches": true
+  },
+  "profile": {
+    "local": "clean",
+    "CI": "clean",
+    "matches": true
+  },
+  "judge_model": {
+    "local": "not-used",
+    "CI": "not-used",
+    "matches": true
+  },
+  "rubric_version": {
+    "local": "rubric.v1",
+    "CI": "rubric.v1",
+    "matches": true
+  },
+  "elapsed": {
+    "local": 166.8,
+    "CI": 160.6,
+    "matches": false
+  }
+}

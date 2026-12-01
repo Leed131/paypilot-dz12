@@ -1,0 +1,14 @@
+[
+  {
+    "sha": "c05740f4ba62a330dd8b5d7cb26367bccb36bc12",
+    "filename": ".github/workflows/eval-gate.yml",
+    "status": "modified",
+    "additions": 1,
+    "deletions": 1,
+    "changes": 2,
+    "blob_url": "https://github.com/Leed131/paypilot-dz12/blob/a880756e93b10da8090208fac48c9853a4aef127/.github%2Fworkflows%2Feval-gate.yml",
+    "raw_url": "https://github.com/Leed131/paypilot-dz12/raw/a880756e93b10da8090208fac48c9853a4aef127/.github%2Fworkflows%2Feval-gate.yml",
+    "contents_url": "https://api.github.com/repos/Leed131/paypilot-dz12/contents/.github%2Fworkflows%2Feval-gate.yml?ref=a880756e93b10da8090208fac48c9853a4aef127",
+    "patch": "@@ -33,7 +33,7 @@ jobs:\n       CASE: \"\"\n       REPEAT: \"\"\n       PROFILE: clean\n-      DEFECTS: \"\"\n+      DEFECTS: \"D19\"\n       EVAL_STAND_URL: http://stand:8000\n       CLOCK_OVERRIDE: \"2026-09-15T10:00:00Z\"\n       LLM_TEMPERATURE: \"\""
+  }
+]

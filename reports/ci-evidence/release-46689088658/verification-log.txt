@@ -1,0 +1,5 @@
+2026-12-01T16:16:15.4267587Z Release blocked: the saved local release report is red.
+2026-12-01T16:16:15.4269074Z Saved native release evidence verified; no agent or judge was called by this CI check.
+2026-12-01T16:16:15.4270614Z Local Ollama qwen2.5:7b: 5/6 passed; 5 actual local judge backend calls.
+2026-12-01T16:16:15.4272737Z Stored failure HUM-001: FAIL — b | quote: 'because of a restriction on your account that requires review by a human agent'
+2026-12-01T16:16:15.4319421Z ##[error]Process completed with exit code 1.

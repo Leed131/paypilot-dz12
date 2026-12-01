@@ -1,0 +1,18 @@
+{
+  "repository": "Leed131/paypilot-dz12",
+  "commit": "8679ac7e8d4bca2d61d03fd1c9bf6380d6491760",
+  "PR": 1,
+  "run_id": 46686577781,
+  "job_id": 142782090062,
+  "conclusion": "success",
+  "step": "Smoke check (--dry-run)",
+  "component_tests_passed": 24,
+  "artifact_id": 15508776929,
+  "artifact_sha256": "7ff4c748eec37e8a445e1d96b948e9d4467af8d2f4d8f66e4ad3bd9bce568615",
+  "actual_model_calls": 0,
+  "actual_judge_calls": 0,
+  "planned_agent_calls": 37,
+  "planned_cases": 37,
+  "set_hash": "bef6e937ed2d",
+  "not_a_live_eval": true
+}

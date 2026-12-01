@@ -1,0 +1,115 @@
+{
+  "schema": "homework-ci-evidence-index-v1",
+  "repository": "Leed131/paypilot-dz12",
+  "origin": "actual new-fork runs; historical native release is explicitly identified separately",
+  "files": [
+    {
+      "path": "clean-46687725439/before.json",
+      "sha256": "cba161a576ff47529e97376e2a8f704c42fc54b665e16b0109230c99aeb83afa"
+    },
+    {
+      "path": "clean-46687725439/comparison.json",
+      "sha256": "3cb25f9a725e0d8996358d31258c6d5f3b03fbaaa8987135f40f33cf4db28314"
+    },
+    {
+      "path": "clean-46687725439/jobs.json",
+      "sha256": "9cd61aa450b72c55bd15258784db37e94f743665a3208af0cf942f895679f1f2"
+    },
+    {
+      "path": "clean-46687725439/plan.json",
+      "sha256": "c9b0b04df75601f1c27c3732b2b151a7cdf4a21c23986627b51bfebf2e6fcacd"
+    },
+    {
+      "path": "clean-46687725439/record-validation.json",
+      "sha256": "b6ff3b9a83758debe54a3f1b4882cc7ec859e21596768a83e4313227797fa95d"
+    },
+    {
+      "path": "clean-46687725439/report-location.json",
+      "sha256": "ff07e1ec02caed48dc4ba9dfe400931433443455518946bff516bcab573351e6"
+    },
+    {
+      "path": "clean-46687725439/report.json",
+      "sha256": "009a262f0696d6d2ba4c0fef43e6cfc7874fe011409ce4d8abe9a5dd59c3714c"
+    },
+    {
+      "path": "d19-46688704640/before.json",
+      "sha256": "cba161a576ff47529e97376e2a8f704c42fc54b665e16b0109230c99aeb83afa"
+    },
+    {
+      "path": "d19-46688704640/blocked-pr.json",
+      "sha256": "883170b1ded2a79416cd4c59a222ab509af13f8bbb1f3c993a0cf9c3859eeb35"
+    },
+    {
+      "path": "d19-46688704640/cancelled-earlier-jobs.json",
+      "sha256": "0a027d38ab49b6fc7c5b03fa60340fe00e587eae6bb8403c83f4cc36c8597391"
+    },
+    {
+      "path": "d19-46688704640/closed-pr.json",
+      "sha256": "0d8035a7ec464408af7dd06dfc258a80713814f2460f6b0b9256c2744191d8ce"
+    },
+    {
+      "path": "d19-46688704640/jobs.json",
+      "sha256": "fdc72a204c337f00c9d67cbaa42ce9a1eb90e14c32b30a807f5fdc3666f1c30c"
+    },
+    {
+      "path": "d19-46688704640/main-after-close.json",
+      "sha256": "9fadf98e5ca5508ac35df54b623ac06339ef0e579f4e8b601e8049d4146026e9"
+    },
+    {
+      "path": "d19-46688704640/merge-ui-proof.json",
+      "sha256": "e8324e4d489a2b2f6a28d036227d720027504cc941ac875bfe16a29de8e7f72e"
+    },
+    {
+      "path": "d19-46688704640/one-line-diff.json",
+      "sha256": "15c8bd3f737cd6b3709501cd2d7faf6d7dcd668db81999575934ef7bd7ae47c8"
+    },
+    {
+      "path": "d19-46688704640/plan.json",
+      "sha256": "c9b0b04df75601f1c27c3732b2b151a7cdf4a21c23986627b51bfebf2e6fcacd"
+    },
+    {
+      "path": "d19-46688704640/record-validation.json",
+      "sha256": "bbb7f39c754b57935314cd50e4d963c89237d32a4435e18563cd63cdb1ee9a15"
+    },
+    {
+      "path": "d19-46688704640/report-location.json",
+      "sha256": "454fc5b3a5faa5adab718066bae44abcbebb29555c7036988ff9d51db531b698"
+    },
+    {
+      "path": "d19-46688704640/report.json",
+      "sha256": "c9b08170e18566df9471e3d58ca1df80f022c83d845cf8c1d67680b41807423e"
+    },
+    {
+      "path": "protection/proof.json",
+      "sha256": "4ea3c8b967809846028d93f2957c2ddf55bd383e922791e3e744cef0d9b479b6"
+    },
+    {
+      "path": "release-46689088658/ci-gate-20261201T142937Z-1796b7/observation.json",
+      "sha256": "b4b253c297c2b6b51b587b4aa3a4b2ea9f3a63c0cdfc308bcead61feab07a389"
+    },
+    {
+      "path": "release-46689088658/ci-gate-20261201T142937Z-1796b7/provenance.json",
+      "sha256": "9f334a01af8de9e4cbf6bfa5c9f447cd46715f5db53ad880dea3dc875c7ca307"
+    },
+    {
+      "path": "release-46689088658/ci-gate-20261201T142937Z-1796b7/release.json",
+      "sha256": "943d6157d6775cd1611592115ee9c92052bd1a1dd3f156db993a5d65130c3aa0"
+    },
+    {
+      "path": "release-46689088658/jobs.json",
+      "sha256": "8ff5fd7effbc85bdefa64c07e66e27feda72ee2cf827e42d70d441c348ae1ee0"
+    },
+    {
+      "path": "release-46689088658/verification-log.txt",
+      "sha256": "6ca99c52aaeb6d96458bde5a0e130199d5c72d9375743248fd368234095c85c7"
+    },
+    {
+      "path": "smoke-46686577781/plan.json",
+      "sha256": "c9b0b04df75601f1c27c3732b2b151a7cdf4a21c23986627b51bfebf2e6fcacd"
+    },
+    {
+      "path": "smoke-46686577781/proof.json",
+      "sha256": "e2d82f578b19a9ad473b1fac2fbb578c32b7ee1c5339dcbb0e4ef31e202e5f9c"
+    }
+  ]
+}

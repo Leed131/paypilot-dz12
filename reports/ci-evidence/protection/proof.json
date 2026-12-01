@@ -1,0 +1,57 @@
+{
+  "repository": "Leed131/paypilot-dz12",
+  "method": "signed-in browser UI; successful creation and saved edit round-trip",
+  "url": "https://github.com/Leed131/paypilot-dz12/settings/branch_protection_rules/87175217",
+  "checks": [
+    {
+      "checked": false,
+      "label": "Require a pull request before merging"
+    },
+    {
+      "checked": true,
+      "label": "Require status checks to pass before merging"
+    },
+    {
+      "checked": true,
+      "label": "Require branches to be up to date before merging"
+    },
+    {
+      "checked": false,
+      "label": "Require conversation resolution before merging"
+    },
+    {
+      "checked": false,
+      "label": "Require signed commits"
+    },
+    {
+      "checked": false,
+      "label": "Require linear history"
+    },
+    {
+      "checked": false,
+      "label": "Require deployments to succeed before merging"
+    },
+    {
+      "checked": false,
+      "label": "Lock branch"
+    },
+    {
+      "checked": true,
+      "label": "Do not allow bypassing the above settings"
+    },
+    {
+      "checked": false,
+      "label": "Allow force pushes"
+    },
+    {
+      "checked": false,
+      "label": "Allow deletions"
+    }
+  ],
+  "required_source": " GitHub Actions ",
+  "required_check": "daily",
+  "github_actions_app_id": 15368,
+  "strict": true,
+  "enforce_admins": true,
+  "rule_id": 87175217
+}
