@@ -77,7 +77,26 @@ jobs:
         run: |
           docker compose run --rm -T eval --dry-run
           docker compose run --rm -T --entrypoint python eval ci/validate_plan.py
-      - name: Upload the free smoke plan
+      - name: Start the pinned stand with the provider secret
+        id: stand
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        shell: bash
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::OPENROUTER_API_KEY is unavailable. The live daily gate cannot run."
+            exit 1
+          fi
+          docker compose -f ci/stand.compose.yml up --detach --build --wait --wait-timeout 120 stand
+      - name: Snapshot raw reports before the paid evaluator invocation
+        run: python ci/record_guard.py before
+      - name: Run the full daily contour
+        id: gate
+        run: docker compose run --rm -T eval
+      - name: Preserve and validate this invocation's fresh report
+        if: always()
+        run: python ci/record_guard.py after
+      - name: Upload the actual daily report even after a red gate
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
@@ -85,6 +104,9 @@ jobs:
           path: reports/ci/
           if-no-files-found: error
           retention-days: 30
+      - name: Remove the isolated CI stand and volumes
+        if: always()
+        run: docker compose -f ci/stand.compose.yml down --volumes --remove-orphans
 
   release:
     name: release
