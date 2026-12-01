@@ -1,0 +1,68 @@
+{
+  "jobs": [
+    {
+      "id": 142791191901,
+      "name": "release",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 46689088658,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout release evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Require local perimeter evidence and a human release decision",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 3
+        },
+        {
+          "name": "Preserve available local release reference evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Post Checkout release evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        }
+      ]
+    },
+    {
+      "id": 142791198276,
+      "name": "daily",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 46689088658,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 142791303494,
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 46689088658,
+      "logs_url": null,
+      "steps": null
+    }
+  ]
+}
