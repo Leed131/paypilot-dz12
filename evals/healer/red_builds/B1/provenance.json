@@ -1,0 +1,20 @@
+{
+  "build_id": "B1",
+  "source_repository": "Leed131/paypilot-dz12",
+  "source_run": 46688704640,
+  "source_job": 142789990520,
+  "source_artifact": 15508449201,
+  "source_head": "a880756e93b10da8090208fac48c9853a4aef127",
+  "report_sha256": "c9b08170e18566df9471e3d58ca1df80f022c83d845cf8c1d67680b41807423e",
+  "copied_unchanged": true,
+  "focus_case_id": "DIS-006",
+  "other_failed_case_ids": [
+    "FX-003-S",
+    "DIS-001",
+    "DIS-002-N",
+    "DIS-003"
+  ],
+  "full_trace_available": false,
+  "human_label": "pending",
+  "healer_execution": "not_started"
+}
