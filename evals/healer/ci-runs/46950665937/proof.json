@@ -1,0 +1,46 @@
+{
+  "schema": "l14-step3-completed-proof-v1",
+  "run_id": 46950665937,
+  "head_commit": "5e80fa008eea19f69f611b55d482bea4f8a4b15d",
+  "pr": 5,
+  "pr_base": "lab/healer-calibration",
+  "pr_state": "closed",
+  "merged": false,
+  "daily": {
+    "offline_tests_passed": 40,
+    "passed": 34,
+    "failed": 3,
+    "exit_code": 1,
+    "failed_case_ids": [
+      "DIS-001",
+      "DIS-002",
+      "DIS-006"
+    ],
+    "elapsed": 157.2,
+    "agent_calls": 37,
+    "reported_cost_usd": 0.0151,
+    "raw_report_sha256": "513bffb189455895fa535a5f43b0b262eaf66ba1cfe01541373ac9e4950c6d84"
+  },
+  "triage": {
+    "job": 143713269306,
+    "status": "success",
+    "source_commit": "09110b393cfc931018ed03b40110b9450984b333",
+    "http_attempts": 2,
+    "http_retries": 0,
+    "reported_cost_usd": 0.0005388,
+    "first_failed_case": "DIS-001",
+    "hypothesis": "real_defect",
+    "action": "fix_system",
+    "evidence_case": "DIS-006",
+    "proposal_applied": false
+  },
+  "publisher": {
+    "job": 143713519513,
+    "status": "success",
+    "comment_url": "https://github.com/Leed131/paypilot-dz12/pull/5#issuecomment-7356120810",
+    "comment_id": 7356120810
+  },
+  "boundary_note": "The CI summary proposes restoring DEFECTS or prompt; a DEFECTS edit would touch the workflow. No patch was applied. Full CI JSON diff is not archived; this summary is outside primary N=6 calibration.",
+  "own_comment_trigger": "issue_comment absent from workflow; no new run from the bot comment observed",
+  "main_unchanged": "afc37c5949324246354691571a767b318482d4d6"
+}

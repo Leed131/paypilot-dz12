@@ -1,0 +1,75 @@
+[
+  {
+    "kind": "report",
+    "zip_sha256": "ecf90935893404b337b8397e3bd6081c418ff74f36a8b83bed07e6c4b58e316b",
+    "files": [
+      {
+        "path": "before.json",
+        "bytes": 55,
+        "sha256": "cba161a576ff47529e97376e2a8f704c42fc54b665e16b0109230c99aeb83afa"
+      },
+      {
+        "path": "record-validation.json",
+        "bytes": 302,
+        "sha256": "be774701c4e36032858b925ef4a6d87ffd836607db6cc8343ada436faeb9c7e8"
+      },
+      {
+        "path": "plan.json",
+        "bytes": 987,
+        "sha256": "c9b0b04df75601f1c27c3732b2b151a7cdf4a21c23986627b51bfebf2e6fcacd"
+      },
+      {
+        "path": "report-location.json",
+        "bytes": 164,
+        "sha256": "3f04d0c4e3ab67318f4e2118f5d9e2bc14b58a067d0877a1e386e3a964b711d1"
+      },
+      {
+        "path": "report.json",
+        "bytes": 20979,
+        "sha256": "513bffb189455895fa535a5f43b0b262eaf66ba1cfe01541373ac9e4950c6d84"
+      }
+    ]
+  },
+  {
+    "kind": "comment",
+    "zip_sha256": "1801bfd7da3afbc7cb39a30be106c2e7fddffa52f49fe70f4569e3c87a3ebce6",
+    "files": [
+      {
+        "path": "comment.md",
+        "bytes": 1463,
+        "sha256": "d045d1f085895b780f95b2908fb906ebfb7c5b85a932d6f61a92923efd55e1a7"
+      }
+    ]
+  },
+  {
+    "kind": "review",
+    "zip_sha256": "38ec509951e621c41858a08a912ef5ebeb33044b2bc02bf4028eee0f3dbb2552",
+    "files": [
+      {
+        "path": "attempt.json",
+        "bytes": 136,
+        "sha256": "deedaacfd59ba3d16b7d125564c842d9f07d735aea05f759887d3d31077c73f4"
+      },
+      {
+        "path": "comment.md",
+        "bytes": 1463,
+        "sha256": "d045d1f085895b780f95b2908fb906ebfb7c5b85a932d6f61a92923efd55e1a7"
+      },
+      {
+        "path": "provider-attempts.json",
+        "bytes": 759,
+        "sha256": "a6e8dbd7ff13d12a5643cbf71676e3966afc8358c09449facc87072c19cdc139"
+      },
+      {
+        "path": "review-input.json",
+        "bytes": 237,
+        "sha256": "ab421bb7c05aa533925057356d9d678abd27b80ddc027488b73f7a7b05c4d45f"
+      },
+      {
+        "path": "review.raw.md",
+        "bytes": 1217,
+        "sha256": "63f0460aab4192106663dc7b670a34c8875e1a0de8d52920d468d8fb89a1b4a4"
+      }
+    ]
+  }
+]

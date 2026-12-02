@@ -1,0 +1,16 @@
+{
+  "run_id": 46950665937,
+  "triage_job": 143713269306,
+  "publisher_job": 143713519513,
+  "triage_permissions": [
+    "Contents: read",
+    "Metadata: read"
+  ],
+  "publisher_permissions": [
+    "Metadata: read",
+    "PullRequests: write"
+  ],
+  "source": "Actual setup job logs, GITHUB_TOKEN Permissions groups",
+  "model_code_writes": 0,
+  "proposal_applied": false
+}

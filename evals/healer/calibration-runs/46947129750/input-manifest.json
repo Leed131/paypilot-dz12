@@ -1,0 +1,31 @@
+{
+  "labels_commit": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+  "labels_sha256": "ff73fd6ddf3477ff099b1a28438bd64e2f3b08cb35ca66c8778dc80c1420d19e",
+  "reports": {
+    "evals/healer/red_builds/B1/report.json": "c9b08170e18566df9471e3d58ca1df80f022c83d845cf8c1d67680b41807423e",
+    "evals/healer/red_builds/B2/report.json": "38fbae6be6007c71fd4ae52444472abf9d641c0eefd705e5d5dacf530a587fb4",
+    "evals/healer/red_builds/B3/report.json": "cd7a669d376b5107724bf42f3a612c9715c85c80e02301159e05210e49cbe4e4",
+    "evals/healer/red_builds/B4/report.json": "7505734cac95ad8a7eeb71796df635f3a1428e11361431b1139ba35a167696b6",
+    "evals/healer/red_builds/B5/report.json": "45346e040c2ae1656bd79bccc4050dae0b06d9baa930205b2e387283fe49fec2",
+    "evals/healer/red_builds/B6/report.json": "063bf794fb089fa7097f37606851a1d3b804cf4db4167da4037827ccdcf3a149"
+  },
+  "schema": "l14-model-input-bundle-v1",
+  "model_calls": 0,
+  "agent_sha256": "88bebf0c92389d42dd564a9285964daf367895d8c2f94460375afbc1ad5c8fa3",
+  "build_ids": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6"
+  ],
+  "unlabeled_sha256": "b5809a5cd4ba67d21a4ed890592e53df4d1d6d4d94e7239826353bdd95e985c2",
+  "excluded_groundtruth_fields": [
+    "correct_action",
+    "human_reason",
+    "label",
+    "label_source",
+    "labeled_on"
+  ]
+}

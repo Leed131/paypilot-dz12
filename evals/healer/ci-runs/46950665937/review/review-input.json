@@ -1,0 +1,10 @@
+{
+  "report_sha256": "513bffb189455895fa535a5f43b0b262eaf66ba1cfe01541373ac9e4950c6d84",
+  "first_failed_case": "DIS-001",
+  "failed_case_ids": [
+    "DIS-001",
+    "DIS-002",
+    "DIS-006"
+  ],
+  "raw_starter_comment_preserved": true
+}

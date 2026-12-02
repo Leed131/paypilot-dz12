@@ -1,0 +1,213 @@
+{
+  "jobs": [
+    {
+      "id": 143710625591,
+      "name": "daily",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 46950665937,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout the proposed repository revision",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Checkout pinned stand source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Checkout pinned participant L11 tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Set source paths and create the artifact directory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build the evaluation image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run offline contour and dataset contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Smoke check (--dry-run)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Start the pinned stand with the provider secret",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 9
+        },
+        {
+          "name": "Snapshot raw reports before the paid evaluator invocation",
+          "status": "pending",
+          "conclusion": null,
+          "number": 10
+        },
+        {
+          "name": "Run the full daily contour",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 11
+        },
+        {
+          "name": "Preserve and validate this invocation's fresh report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Upload the actual daily report even after a red gate",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 13
+        },
+        {
+          "name": "Remove the isolated CI stand and volumes",
+          "status": "pending",
+          "conclusion": null,
+          "number": 14
+        },
+        {
+          "name": "Post Checkout pinned participant L11 tests",
+          "status": "pending",
+          "conclusion": null,
+          "number": 26
+        },
+        {
+          "name": "Post Checkout pinned stand source",
+          "status": "pending",
+          "conclusion": null,
+          "number": 27
+        },
+        {
+          "name": "Post Checkout the proposed repository revision",
+          "status": "pending",
+          "conclusion": null,
+          "number": 28
+        }
+      ]
+    },
+    {
+      "id": 143710707165,
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 46950665937,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 143711566878,
+      "name": "release",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 46950665937,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 143713269306,
+      "name": "triage",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46950665937,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout reviewed code, never candidate executable code",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 2
+        },
+        {
+          "name": "Checkout candidate data and history",
+          "status": "pending",
+          "conclusion": null,
+          "number": 3
+        },
+        {
+          "name": "Download this run's actual daily report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Verify six committed labels and prepare label-free model bundle",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run baseline review with the approved provider",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Bind the comment artifact to producer output",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 7
+        },
+        {
+          "name": "Preserve bounded comment for the isolated publisher",
+          "status": "pending",
+          "conclusion": null,
+          "number": 8
+        },
+        {
+          "name": "Preserve raw review and HTTP attempt audit, even after errors",
+          "status": "pending",
+          "conclusion": null,
+          "number": 9
+        },
+        {
+          "name": "Post Checkout reviewed code, never candidate executable code",
+          "status": "pending",
+          "conclusion": null,
+          "number": 18
+        }
+      ]
+    },
+    {
+      "id": 143713519513,
+      "name": "triage-comment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46950665937,
+      "logs_url": null,
+      "steps": null
+    }
+  ]
+}

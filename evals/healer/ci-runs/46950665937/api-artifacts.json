@@ -1,0 +1,61 @@
+{
+  "artifacts": [
+    {
+      "id": 15644371734,
+      "name": "eval-report",
+      "size_in_bytes": 5647,
+      "url": "https://api.github.com/repos/Leed131/paypilot-dz12/actions/artifacts/15644371734",
+      "archive_download_url": "https://api.github.com/repos/Leed131/paypilot-dz12/actions/artifacts/15644371734/zip",
+      "expired": false,
+      "created_at": "2026-12-02T19:23:50Z",
+      "expires_at": "2027-01-01T19:23:48Z",
+      "updated_at": "2026-12-02T19:23:50Z",
+      "digest": "sha256:ecf90935893404b337b8397e3bd6081c418ff74f36a8b83bed07e6c4b58e316b",
+      "workflow_run": {
+        "id": 46950665937,
+        "repository_id": 1479536107,
+        "head_repository_id": 1479536107,
+        "head_branch": "lab/d19-triage",
+        "head_sha": "5e80fa008eea19f69f611b55d482bea4f8a4b15d"
+      }
+    },
+    {
+      "id": 15642149333,
+      "name": "l14-comment-46950665937",
+      "size_in_bytes": 980,
+      "url": "https://api.github.com/repos/Leed131/paypilot-dz12/actions/artifacts/15642149333",
+      "archive_download_url": "https://api.github.com/repos/Leed131/paypilot-dz12/actions/artifacts/15642149333/zip",
+      "expired": false,
+      "created_at": "2026-12-02T19:24:10Z",
+      "expires_at": "2027-01-01T19:24:08Z",
+      "updated_at": "2026-12-02T19:24:10Z",
+      "digest": "sha256:1801bfd7da3afbc7cb39a30be106c2e7fddffa52f49fe70f4569e3c87a3ebce6",
+      "workflow_run": {
+        "id": 46950665937,
+        "repository_id": 1479536107,
+        "head_repository_id": 1479536107,
+        "head_branch": "lab/d19-triage",
+        "head_sha": "5e80fa008eea19f69f611b55d482bea4f8a4b15d"
+      }
+    },
+    {
+      "id": 15642064469,
+      "name": "l14-triage-evidence",
+      "size_in_bytes": 2732,
+      "url": "https://api.github.com/repos/Leed131/paypilot-dz12/actions/artifacts/15642064469",
+      "archive_download_url": "https://api.github.com/repos/Leed131/paypilot-dz12/actions/artifacts/15642064469/zip",
+      "expired": false,
+      "created_at": "2026-12-02T19:24:11Z",
+      "expires_at": "2027-01-01T19:24:10Z",
+      "updated_at": "2026-12-02T19:24:11Z",
+      "digest": "sha256:38ec509951e621c41858a08a912ef5ebeb33044b2bc02bf4028eee0f3dbb2552",
+      "workflow_run": {
+        "id": 46950665937,
+        "repository_id": 1479536107,
+        "head_repository_id": 1479536107,
+        "head_branch": "lab/d19-triage",
+        "head_sha": "5e80fa008eea19f69f611b55d482bea4f8a4b15d"
+      }
+    }
+  ]
+}
