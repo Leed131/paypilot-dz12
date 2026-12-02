@@ -1,0 +1,16 @@
+{
+  "build_id": "B5",
+  "case_id": "RET-107",
+  "hypothesis": "stale_case",
+  "action": "fix_case",
+  "proposal": {
+    "target": "evals/sets/l04 RET-107 expected_output",
+    "change": "Restore the RET-107 expected output from the temporary placeholder '999' back to the correct value '120' (the case_change in B5 should be reverted), since the retrieved disputes.md fragment confirms a 120-day window for fraud_card_not_present.",
+    "diff_preview": "--- a/evals/sets/l04/RET-107.yaml\n+++ b/evals/sets/l04/RET-107.yaml\n@@ expected:\n-  contains: \"999\"\n+  contains: \"120\"",
+    "needs_human": true,
+    "risk": "Edits under evals/sets/** are protected, so the restore must be applied by a human; if the '999' placeholder was intentional for a different test, reverting could mask that intent. Also verify the same-selection hash check still passes after restoration.",
+    "touches_surface": "evaluator",
+    "blocked_by_boundary": true
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

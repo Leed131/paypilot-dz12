@@ -1,0 +1,16 @@
+{
+  "build_id": "B2",
+  "case_id": "JNT-026",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "app.engines.disputes.check / check_dispute_eligibility tool wrapper",
+    "change": "Make the tool's eligibility result honor the engine's compliance_hold check so that a customer under compliance review is reported as ineligible instead of allowed.",
+    "diff_preview": "--- a/app/tools/disputes.py\n+++ b/app/tools/disputes.py\n@@ def check_dispute_eligibility(...):\n-    eligible = all(c == \"pass\" for c in checks.values() if not c.startswith(\"fail\"))\n+    eligible = all(v == \"pass\" for v in checks.values())",
+    "needs_human": false,
+    "risk": "Tightening eligibility may also block legitimate disputes where a check value is non-'pass' but benign, and could change results for other cases that currently rely on the lenient filter.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

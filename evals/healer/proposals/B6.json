@@ -1,0 +1,16 @@
+{
+  "build_id": "B6",
+  "case_id": "DIS-006",
+  "hypothesis": "environment",
+  "action": "rerun",
+  "proposal": {
+    "target": "isolated stand environment (API key provisioning for POST /chat)",
+    "change": "Ensure the isolated test stand has the required provider API key set at startup so the /chat endpoint does not 500 on a missing key; verify env restoration does not clear it before the case runs.",
+    "diff_preview": "--- a/stand/env.sh\n+++ b/stand/env.sh\n@@\n-export OPENAI_API_KEY=\n+export OPENAI_API_KEY=\"${OPENAI_API_KEY:?required for isolated stand}\"",
+    "needs_human": false,
+    "risk": "Failing fast on a missing key may block other daily-gate cases that currently pass without a key; a hard requirement could also expose secrets in CI logs if misconfigured.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}

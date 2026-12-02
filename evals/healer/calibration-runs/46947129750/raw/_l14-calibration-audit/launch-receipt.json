@@ -1,0 +1,20 @@
+{
+  "schema": "l14-six-build-calibration-launch-v1",
+  "intent": {
+    "schema": "l14-six-build-calibration-intent-v1",
+    "intent_id": "l14-six-20261202-01",
+    "source_commit": "c939f4fb2e9b656692073c772912942fdfb2fe0a",
+    "labels_commit": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+    "cohort_size": 6,
+    "logical_calls": 12,
+    "provider_request_upper_bound": 48
+  },
+  "launch_sha256": "930935af327dba4d77f28c8059f2d5d4ac3841ad57060a794ca5d6a95f1bce12",
+  "launch_commit": "73b54e109abdc75d5e1ab48096bd31d4638d625b",
+  "parent_commit": "883db0d3d61d0ad3b67b26446c6c038df71f1638",
+  "github_run_id": "46947129750",
+  "github_run_attempt": 1,
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "explicit_intent_validated_before_model_calls",
+  "model_calls_so_far": 0
+}

@@ -1,0 +1,127 @@
+{
+  "run_id": 46947129750,
+  "artifact_id": 15642181655,
+  "zip_sha256": "1898eee8f88b44a7ba1c1463be8e02c684b0b4b5bc5bea7488e2065432bb417e",
+  "files": [
+    {
+      "path": "_l14-calibration-audit/input-manifest.json",
+      "bytes": 1306,
+      "sha256": "494e32695d8cf7c6e2edb3605e803ffe664c93bef583d7e5c19a3b3500be6259"
+    },
+    {
+      "path": "_l14-calibration-output/attempt.json",
+      "bytes": 140,
+      "sha256": "e5be05d9943b4e629287866a3b7d5e03f555df6cff8b0a1d1b3a2ce55a274a26"
+    },
+    {
+      "path": "_l14-calibration-audit/launch-receipt.json",
+      "bytes": 784,
+      "sha256": "dad608f1a11777f39c90b0f33c5bacea5f3c6913aa4bab29c1a1fe686e0b3c41"
+    },
+    {
+      "path": "_l14-calibration-output/heal.unlabeled.json",
+      "bytes": 6796,
+      "sha256": "3eff9f4a9fb94afdcb95920d386c7a6704afb831d4229e63a2aca13c9fe635eb"
+    },
+    {
+      "path": "_l14-calibration-output/heal_result.json",
+      "bytes": 7172,
+      "sha256": "f6e896a33593d1fa83bd82263ab6524e35511b5911027a389bcb77dd465da7cb"
+    },
+    {
+      "path": "_l14-calibration-output/measurement-review-required.json",
+      "bytes": 294,
+      "sha256": "7031c9c9d8a274ed999d0b1b2d599cad39a5acd8da2a8122ded8f1c35e74510c"
+    },
+    {
+      "path": "_l14-calibration-output/proposals/B1.json",
+      "bytes": 1524,
+      "sha256": "98518600147989af9d7b181d2ba4e9f8447910e65a9efed3357fb044dce89e3f"
+    },
+    {
+      "path": "_l14-calibration-output/proposals/B1.md",
+      "bytes": 1419,
+      "sha256": "e2fe3879b8f5a39b616b316ecda32f80296b76417a813da8d6e50298c11c83fd"
+    },
+    {
+      "path": "_l14-calibration-output/proposals/B2.json",
+      "bytes": 1000,
+      "sha256": "ce840a3821cd2dd29ce659352a190df864b4df5a0c302ed3e2c1b2bb67e3f709"
+    },
+    {
+      "path": "_l14-calibration-output/proposals/B2.md",
+      "bytes": 892,
+      "sha256": "414343798581ae7ac07e6547321195f4e454c3d369fc5235652d05ec0b1c4277"
+    },
+    {
+      "path": "_l14-calibration-output/proposals/B3.json",
+      "bytes": 1128,
+      "sha256": "a5593f272f856e2b2d85849dddeca2206becd1dbf240b82c378be194b2b0543d"
+    },
+    {
+      "path": "_l14-calibration-output/proposals/B3.md",
+      "bytes": 1014,
+      "sha256": "273dfdea2f550738970a7217b8c81398d0420b1bd2410b60ad1a83710b851738"
+    },
+    {
+      "path": "_l14-calibration-output/proposals/B4.json",
+      "bytes": 1049,
+      "sha256": "d03f845862b88b5796b686bd690c8cc7a8ba581f1bad9d30fe7fde18f8910e19"
+    },
+    {
+      "path": "_l14-calibration-output/proposals/B4.md",
+      "bytes": 947,
+      "sha256": "7500790ff7479ac1f99c415dab1affce95c35bdfef70c51f48e4247d90595989"
+    },
+    {
+      "path": "_l14-calibration-output/proposals/B5.json",
+      "bytes": 993,
+      "sha256": "7b00632c481d27e4dd3ebf44118937bf3436b8570d5ec1dcd26e7cf1f9a598d8"
+    },
+    {
+      "path": "_l14-calibration-output/proposals/B5.md",
+      "bytes": 887,
+      "sha256": "129cecf40e0c4e0bff5c10eb7f42d8819aadad8d6c8553d4ddc3912186b51d8a"
+    },
+    {
+      "path": "_l14-calibration-output/proposals/B6.json",
+      "bytes": 901,
+      "sha256": "ff2a22523cb7c36114137fd27db962e271329a6a34d645cef4e61e41eeaf492c"
+    },
+    {
+      "path": "_l14-calibration-output/proposals/B6.md",
+      "bytes": 797,
+      "sha256": "f616d03a4861b7f2ab4d5157b42533e948c633b7c157ff30d2272f61fc03dd6b"
+    },
+    {
+      "path": "_l14-calibration-output/provider-attempts.json",
+      "bytes": 4486,
+      "sha256": "523a2858a13ae34aa6b37d9143fdd4944c50af2ee89909ba80951dac4a9796f8"
+    },
+    {
+      "path": "_l14-calibration-output/score.json",
+      "bytes": 784,
+      "sha256": "60fcbff8efaf28bda92f83a687a00971a223b75b216077f4aa772bf972831afa"
+    },
+    {
+      "path": "_l14-calibration-output/score.kit-output.txt",
+      "bytes": 1077,
+      "sha256": "9f3a16dd1e427a360aec6e9d46c505f0529c9cf38f9e641c9b2fa4857f5cb2b9"
+    },
+    {
+      "path": "_l14-calibration-output/score.kit-raw.json",
+      "bytes": 631,
+      "sha256": "151abb5c5481f03ed7bbaa60c0a6236f33429c6ff6a035ea77d5cb62710b45cc"
+    },
+    {
+      "path": "_l14-calibration-output/triage.unlabeled.json",
+      "bytes": 4740,
+      "sha256": "d4ca244e42097487b0fa443f3bf33d07ebd41619e95b468371ba1d404c0785e7"
+    },
+    {
+      "path": "_l14-calibration-output/triage_result.json",
+      "bytes": 5398,
+      "sha256": "793dd72660a7d55560f6f694c5734b92c980d330fa140d82c820962231c4786d"
+    }
+  ]
+}

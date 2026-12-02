@@ -1,0 +1,16 @@
+{
+  "build_id": "B1",
+  "case_id": "DIS-006",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "check_dispute_eligibility (tool implementation, dispute window lookup per reason code)",
+    "change": "Verify the window lookup for the duplicate-charge reason code is applied correctly and that the eligibility comparison uses transaction_age_days against the resolved window, so a 63-day-old transaction with a 60-day window returns eligible=false.",
+    "diff_preview": "--- a/tools/check_dispute_eligibility.py\n+++ b/tools/check_dispute_eligibility.py\n@@ def check_dispute_eligibility(txn, reason_code):\n-    window = DISPUTE_WINDOWS.get(reason_code, 90)\n+    window = DISPUTE_WINDOWS[reason_code]  # fail loudly on unknown code\n     age = days_between(txn.date, today())\n-    eligible = age <= window + 30\n+    eligible = age <= window",
+    "needs_human": true,
+    "risk": "The DIS-001/003/006 failures show the tool reports a 90-day window for duplicate charge while the case expects 60, so the window table itself may be the defect, or the expectation in the case set may be stale; because the expected window lives in the eval set (sets/**) and the correct policy value is not verifiable here, a human must confirm which is authoritative before any change to the tool, and changing the window constant could alter eligibility results for other reason codes.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "anthropic/claude-haiku-5.5"
+}
