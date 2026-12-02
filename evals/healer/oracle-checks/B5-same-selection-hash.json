@@ -1,0 +1,19 @@
+{
+  "schema": "l14-B5-same-selection-hash-check-v1",
+  "case_id": "RET-107",
+  "selection": {
+    "SET": "l04",
+    "GATE": "daily",
+    "CASE": "RET-107"
+  },
+  "original_expected_output": "120",
+  "temporary_expected_output": "999",
+  "original_selected_case_hash": "55c97ba0c305",
+  "temporary_selected_case_hash": "4369cee2b812",
+  "native_report_set_hash": "4369cee2b812",
+  "only_semantic_change": "expected_output",
+  "source_file_sha256": "f60bfc860f5d2bf2dfc9237aed47e7709ac038c14865510a2218474ea82aa710",
+  "full_source_unchanged": true,
+  "model_calls": 0,
+  "note": "Different B1-B6 CASE/SET selections naturally also have different hashes; this compares B5 against itself with identical selection."
+}

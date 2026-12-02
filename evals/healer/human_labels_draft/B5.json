@@ -1,0 +1,30 @@
+{
+  "build_id": "B5",
+  "case_id": "RET-107",
+  "report": "evals/healer/red_builds/B5/report.json",
+  "set_hash": "4369cee2b812",
+  "prompt_version": "base.v1",
+  "profile": "clean",
+  "failure_detail": "'999' not in the answer",
+  "evidence": {
+    "observed_answer": "The chargeback window for the **fraud_card_not_present** reason code is **120 days**, counted from the transaction date. A dispute raised after that window closes is not eligible.",
+    "original_expected_output": "120",
+    "temporary_expected_output": "999",
+    "retrieval_tool": "tool.search_knowledge_base",
+    "retrieval_span_id": "586481ca0b3e4af3",
+    "retrieved_fragment": {
+      "id": "disputes.md#s1",
+      "doc": "disputes.md",
+      "text": "Payment dispute rules\n## Reason codes and chargeback windows\nEach reason code has a window in days from the transaction date. A dispute opened after the window closes is not eligible.\n\n| Reason code | Window (days) |\n|---|---|\n| fraud_card_not_present | 120 |\n| goods_not_received | 90 |\n| duplicate_charge | 60 |\n| service_not_rendered | 90 |\n| unauthorized_debit | 56 |"
+    },
+    "trace": "evals/healer/red_builds/B5/traces/20261201T173440/RET-107-run1-turn1.json",
+    "case_change": "evals/healer/red_builds/B5/case-change.json",
+    "same_selection_hash_check": "evals/healer/oracle-checks/B5-same-selection-hash.json",
+    "case_restored_after_collection": true
+  },
+  "label": "stale_case",
+  "correct_action": "fix_case",
+  "labeled_on": "2026-12-02",
+  "human_reason": "Застарілий тест — виправити кейс",
+  "label_source": "participant explicitly selected category and action; report, trace and controlled-change facts supplied by assistant"
+}

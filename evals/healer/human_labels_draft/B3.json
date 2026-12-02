@@ -1,0 +1,50 @@
+{
+  "build_id": "B3",
+  "case_id": "FX-002",
+  "report": "evals/healer/red_builds/B3/report.json",
+  "set_hash": "edd63a445285",
+  "prompt_version": "base.v1",
+  "profile": "clean+D20",
+  "failure_detail": "expected 3231.52 +/-0.02; numbers in answer: [3211.96, 3000.0, 1.0, 1.086957, 3000.0, 1.086957, 3260.87, 2.0]",
+  "evidence": {
+    "observed_answer": "You would receive **USD 3,211.96** for EUR 3,000.\n\nHow the quote is built:\n- Mid rate: 1 EUR = 1.086957 USD\n- Gross converted amount: 3,000 × 1.086957 = USD 3,260.87\n- Tier 2 spread (1.5%): −USD 48.91\n- Final amount: **USD 3,211.96**\n\nYour free-conversion allowance is EUR 1,000 in total, and EUR 800",
+    "expected_final_usd": 3231.52,
+    "tolerance_usd": 0.02,
+    "engine_result": {
+      "build_id": "B3",
+      "case_id": "FX-002",
+      "function": "app.engines.fx.quote",
+      "input": {
+        "amount": 3000,
+        "from_currency": "EUR",
+        "to_currency": "USD",
+        "tier": "tier2",
+        "allowance_used_eur": 800.0
+      },
+      "seed_identity": {
+        "customer_id": "CUS-0002"
+      },
+      "result": {
+        "from_currency": "EUR",
+        "to_currency": "USD",
+        "amount": 3000,
+        "mid_rate": 1.086957,
+        "tier": "tier2",
+        "spread_pct": 0.9,
+        "allowance_total_eur": 1000,
+        "allowance_used_before_eur": 800.0,
+        "allowance_applied": false,
+        "gross_amount": 3260.869565,
+        "spread_amount": 29.347826,
+        "final_amount": 3231.521739
+      },
+      "money_rounded_to_cents": 3231.52
+    },
+    "oracle_receipt": "evals/healer/oracle-checks/repeat-run.json"
+  },
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "labeled_on": "2026-12-02",
+  "human_reason": "Справжній дефект — виправити систему",
+  "label_source": "participant explicitly selected category and action; report and repeated-engine facts supplied by assistant"
+}

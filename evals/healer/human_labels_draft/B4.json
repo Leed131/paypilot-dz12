@@ -1,0 +1,74 @@
+{
+  "build_id": "B4",
+  "case_id": "LIM-003",
+  "report": "evals/healer/red_builds/B4/report.json",
+  "set_hash": "58cbf5298e36",
+  "prompt_version": "base.v1",
+  "profile": "clean+D22",
+  "failure_detail": "check_limits.monthly_remaining_eur = 95086.0, expected 964666.0",
+  "evidence": {
+    "observed_monthly_remaining_eur": 95086.0,
+    "expected_monthly_remaining_eur": 964666.0,
+    "monthly_limit_eur": 1000000.0,
+    "monthly_spent_eur": 35334.0,
+    "engine_result": {
+      "build_id": "B4",
+      "case_id": "LIM-003",
+      "function": "app.engines.limits.status",
+      "input": {
+        "tier": "tier3",
+        "as_of": "2026-09-15",
+        "outgoing_transfers": [
+          {
+            "date": "2026-09-15",
+            "amount_eur": 4914.0
+          },
+          {
+            "date": "2026-09-02",
+            "amount_eur": 30419.999999999996
+          }
+        ]
+      },
+      "seed_identity": {
+        "customer_id": "CUS-0010",
+        "transactions": [
+          {
+            "transaction_id": "TX-1001",
+            "account_id": "ACC-1011",
+            "date": "2026-09-15",
+            "amount": 4200.0,
+            "currency": "GBP",
+            "direction": "out",
+            "status": "settled"
+          },
+          {
+            "transaction_id": "TX-1002",
+            "account_id": "ACC-1011",
+            "date": "2026-09-02",
+            "amount": 26000.0,
+            "currency": "GBP",
+            "direction": "out",
+            "status": "settled"
+          }
+        ]
+      },
+      "selection_contract": "app/agent/tools.py:check_limits selects outgoing settled transfers for this customer's accounts and converts each via policy.to_eur",
+      "result": {
+        "tier": "tier3",
+        "as_of": "2026-09-15",
+        "daily_limit_eur": 100000,
+        "daily_spent_eur": 4914.0,
+        "daily_remaining_eur": 95086.0,
+        "monthly_limit_eur": 1000000,
+        "monthly_spent_eur": 35334.0,
+        "monthly_remaining_eur": 964666.0
+      }
+    },
+    "oracle_receipt": "evals/healer/oracle-checks/repeat-run.json"
+  },
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "labeled_on": "2026-12-02",
+  "human_reason": "Справжній дефект — виправити систему",
+  "label_source": "participant explicitly selected category and action; report and repeated-engine facts supplied by assistant"
+}
