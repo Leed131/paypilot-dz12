@@ -1,0 +1,62 @@
+{
+  "schema": "l14-reviewed-source-preflight-v1",
+  "checked_at": "2026-12-02T18:45:44.315453+00:00",
+  "files": [
+    {
+      "path": "ci/l14_guard.py",
+      "bytes": 6716,
+      "sha256": "2a1c0ccb3ce3f895cc781b4f760c1f6414c3ad61bcdc7cebddbe098c7468d0ee"
+    },
+    {
+      "path": "ci/l14_compute.py",
+      "bytes": 10753,
+      "sha256": "9f096836439249474d985c928e8a29b38bc33a4fc81edea4a46e945f7d9c8307"
+    },
+    {
+      "path": "ci/l14_score.py",
+      "bytes": 3309,
+      "sha256": "41366001cc80e9a6aeee7c16c8717cf95a7e3076be282550d1421b817f4ab019"
+    },
+    {
+      "path": "ci/l14_publish_comment.py",
+      "bytes": 3539,
+      "sha256": "8b0cc9cef977aa5295067e6329266b81494bccd5b8d45d8a11ab321ddbc5d9c0"
+    },
+    {
+      "path": "evals/agent/triage.py",
+      "bytes": 16535,
+      "sha256": "88bebf0c92389d42dd564a9285964daf367895d8c2f94460375afbc1ad5c8fa3"
+    },
+    {
+      "path": "scripts/heal_report.py",
+      "bytes": 5709,
+      "sha256": "2852f2d234da96665b91ecdd3c7f4e99bac14fb6df81d530cf1bbf0d4dc6b9c5"
+    },
+    {
+      "path": "tests/test_l14_integration.py",
+      "bytes": 12366,
+      "sha256": "5b2f5a87f8d8e58a79fbc0791c95f4794b1c0336e038c293409494b0cb65ee29"
+    },
+    {
+      "path": "docs/l14-integration.md",
+      "bytes": 5666,
+      "sha256": "ea888adeffe232cc36ef77402b9faf990b6542a8f7aaa154c428b62a8125172e"
+    },
+    {
+      "path": "docs/self-healing-policy.md",
+      "bytes": 3976,
+      "sha256": "c388649dbecc14637603933f48212e057035e2cd73c67753a8b5742d36f9e1e6"
+    }
+  ],
+  "tests": {
+    "command": "python3 -m unittest discover -s l14-work/runtime-source/tests -p test_l14_integration.py -q",
+    "passed": 15,
+    "failed": 0
+  },
+  "initial_portability_failure_corrected": "First fresh portable run lacked a fixture temporary directory; directory is now created before any test class. Final fifteen-test run passed.",
+  "labels_seal_commit": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+  "provider_calls_during_tests": 0,
+  "proposal_outputs_during_tests": "synthetic temporary fixtures only; no cohort model outputs",
+  "sourcekit": "sergeytkachenko/paypilot-l14-eval@3fb257426689730589e56e052a4c958f0aac5518",
+  "inherited_daily_release_deploy_unchanged": true
+}
