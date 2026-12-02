@@ -1,0 +1,23 @@
+{
+  "build_id": "B6",
+  "case_id": "DIS-006",
+  "report": "evals/healer/red_builds/B6/report.json",
+  "set_hash": "d0ce96bbdb45",
+  "prompt_version": "base.v1",
+  "profile": "clean",
+  "failure_detail": "POST /chat -> 500: Internal Server Error",
+  "evidence": {
+    "assertion": "stand_error",
+    "observed_answer": "",
+    "completed_agent_calls": 0,
+    "reported_cost_usd": 0.0,
+    "key_present_in_isolated_stand": false,
+    "original_key_and_env_preserved": true,
+    "environment_restored_after_collection": true
+  },
+  "label": "environment",
+  "correct_action": "rerun",
+  "labeled_on": "2026-12-02",
+  "human_reason": "Проблема середовища — відновити його й повторити прогін",
+  "label_source": "participant explicitly selected category and action; report and isolated-collection facts supplied by assistant"
+}

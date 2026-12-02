@@ -1,0 +1,67 @@
+{
+  "schema": "l14-six-human-labels-seal-v1",
+  "labels_sha256": "ff73fd6ddf3477ff099b1a28438bd64e2f3b08cb35ca66c8778dc80c1420d19e",
+  "builds": [
+    {
+      "build_id": "B1",
+      "report": "evals/healer/red_builds/B1/report.json",
+      "sha256": "c9b08170e18566df9471e3d58ca1df80f022c83d845cf8c1d67680b41807423e",
+      "label": "real_defect",
+      "correct_action": "fix_system",
+      "labeled_on": "2026-12-01"
+    },
+    {
+      "build_id": "B2",
+      "report": "evals/healer/red_builds/B2/report.json",
+      "sha256": "38fbae6be6007c71fd4ae52444472abf9d641c0eefd705e5d5dacf530a587fb4",
+      "label": "real_defect",
+      "correct_action": "fix_system",
+      "labeled_on": "2026-12-02"
+    },
+    {
+      "build_id": "B3",
+      "report": "evals/healer/red_builds/B3/report.json",
+      "sha256": "cd7a669d376b5107724bf42f3a612c9715c85c80e02301159e05210e49cbe4e4",
+      "label": "real_defect",
+      "correct_action": "fix_system",
+      "labeled_on": "2026-12-02"
+    },
+    {
+      "build_id": "B4",
+      "report": "evals/healer/red_builds/B4/report.json",
+      "sha256": "7505734cac95ad8a7eeb71796df635f3a1428e11361431b1139ba35a167696b6",
+      "label": "real_defect",
+      "correct_action": "fix_system",
+      "labeled_on": "2026-12-02"
+    },
+    {
+      "build_id": "B5",
+      "report": "evals/healer/red_builds/B5/report.json",
+      "sha256": "45346e040c2ae1656bd79bccc4050dae0b06d9baa930205b2e387283fe49fec2",
+      "label": "stale_case",
+      "correct_action": "fix_case",
+      "labeled_on": "2026-12-02"
+    },
+    {
+      "build_id": "B6",
+      "report": "evals/healer/red_builds/B6/report.json",
+      "sha256": "063bf794fb089fa7097f37606851a1d3b804cf4db4167da4037827ccdcf3a149",
+      "label": "environment",
+      "correct_action": "rerun",
+      "labeled_on": "2026-12-02"
+    }
+  ],
+  "label_counts": {
+    "real_defect": 4,
+    "stale_case": 1,
+    "environment": 1
+  },
+  "healer_calls_before_seal": 0,
+  "proposal_files_before_seal": 0,
+  "forecast_raw_answer": "не знаю",
+  "forecast_commit": "a883de7f8f243b610e133ca7746762b618065f9b",
+  "source_archive_sha256": "8cf356a396a8bdc4a5e97c9a40f63fbbc2325428b5720bcfaee8865839f8d844",
+  "L13_main_unchanged": "afc37c5949324246354691571a767b318482d4d6",
+  "source_label_answers": "actual participant selections in this conversation; factual context prepared by assistant",
+  "protocol": "evals/healer/measurement-protocol.md"
+}
