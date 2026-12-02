@@ -162,6 +162,26 @@ class FakeResponse:
     def __exit__(self, *args): return False
     def read(self, *args): return self.raw
 
+class ReviewContextTests(unittest.TestCase):
+    def test_multiline_pr_body_stays_literal_data(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / "test-temp") as folder:
+            out = Path(folder)
+            report = out / "report.json"
+            report.write_text(json.dumps({
+                "prompt_version": "offline", "set_hash": "fixture", "profile": "clean",
+                "judge_model": "not-used", "rubric_version": "fixture", "elapsed": 0,
+                "cases": [{"id": "OFFLINE-1", "passed": False}]}))
+            body = "A quoted PR body: \"text\"\n$(not-a-command) and `literal backticks`"
+            agent = mock.Mock()
+            agent.cmd_review.side_effect = lambda args: Path(args.out).write_text("Offline fixture comment\n")
+            with mock.patch.dict(os.environ, {"PR_BODY": body}, clear=True):
+                compute.review(agent, mock.Mock(), report, out,
+                    "https://github.com/Leed131/paypilot-dz12/actions/runs/123", "123")
+            args = agent.cmd_review.call_args.args[0]
+            self.assertEqual(args.pr_context, body)
+            self.assertEqual((out / "review.raw.md").read_text(), "Offline fixture comment\n")
+            self.assertEqual(json.loads((out / "review-input.json").read_text())["first_failed_case"], "OFFLINE-1")
+
 class ObserverTests(unittest.TestCase):
     def test_real_retry_logic_is_counted_without_real_network(self):
         with tempfile.TemporaryDirectory(dir=ROOT / "test-temp") as folder:

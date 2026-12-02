@@ -133,7 +133,7 @@ def review(agent, observer, report, out, run_url, run_id):
         return original_ask(system, prompt)
     agent._ask = ask
     args = argparse.Namespace(report=str(report.resolve()), run_id=run_id,
-                              artifact_url=run_url, pr_context="",
+                              artifact_url=run_url, pr_context=os.environ.get("PR_BODY", ""),
                               out=str(out / "review.raw.md"))
     agent.cmd_review(args)
     agent._ask = original_ask

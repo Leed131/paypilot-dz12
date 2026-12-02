@@ -1,0 +1,28 @@
+{
+  "schema": "l14-step3-pr-context-preflight-v1",
+  "checked_at": "2026-12-02T19:08:58.391531+00:00",
+  "source_change": "Read PR_BODY through environment and forward as literal data to cmd_review; no shell interpolation.",
+  "files": [
+    {
+      "path": "ci/l14_compute.py",
+      "sha256": "acb7e8b901c7801c716a6e250f5c9b519730a74901d39c0b22b53f9ef0a46f27"
+    },
+    {
+      "path": "tests/test_l14_integration.py",
+      "sha256": "ed413f136e35d6376fe79ca87d19d3463009ed3ee50e0d17f0f569e7d5b7c59b"
+    },
+    {
+      "path": "evals/agent/triage.py",
+      "sha256": "88bebf0c92389d42dd564a9285964daf367895d8c2f94460375afbc1ad5c8fa3"
+    }
+  ],
+  "offline_tests": {
+    "passed": 16,
+    "failed": 0,
+    "command": "python3 -m unittest discover -s l14-work/step3-source/tests -p test_l14_integration.py -q"
+  },
+  "model_requests": 0,
+  "actual_cohort_proposals_created": 0,
+  "groundtruth_seal_unchanged": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+  "calibration_source_remains": "c939f4fb2e9b656692073c772912942fdfb2fe0a"
+}
