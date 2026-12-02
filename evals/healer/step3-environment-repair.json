@@ -1,0 +1,12 @@
+{
+  "schema": "l14-CI-environment-repair-v1",
+  "observed_run": 46949245113,
+  "job": 143705706838,
+  "failure": "Nine offline Git-fixture tests failed: FileNotFoundError git; 31 other tests passed. Paid daily and model review did not execute.",
+  "change": "Install Git in python3.12-slim evaluation image. Keep tests active and their assertions unchanged.",
+  "labels_unchanged": true,
+  "cohort_calibration_not_repeated": true,
+  "classification": "Assistant integration environment fix, not an applied healer proposal.",
+  "actual_container_verification": "pending next CI build",
+  "dockerfile_sha256": "235add2addb44f54f123c8b091e06612b1aa453cc26683a938db25c8804acd79"
+}
