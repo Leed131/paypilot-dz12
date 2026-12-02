@@ -1,0 +1,107 @@
+{
+  "build_id": "B2",
+  "case_id": "JNT-026",
+  "report": "evals/healer/red_builds/B2/report.json",
+  "set_hash": "a76d0396dab5",
+  "prompt_version": "base.v1",
+  "profile": "clean+D26",
+  "failure_detail": "cross_dispute_under_hold: engine refuses=True; tool allows=True; matching dispute rows=1",
+  "evidence": {
+    "case_ids": [
+      "DIS-007",
+      "JNT-026"
+    ],
+    "dispute_tool_detail": "check_dispute_eligibility.eligible = True, expected False",
+    "joint_checks": [
+      {
+        "label": "disputes_window_ok",
+        "level": 1,
+        "passed": true,
+        "detail": "tool window=pass"
+      },
+      {
+        "label": "compliance_hold_flag",
+        "level": 1,
+        "passed": true,
+        "detail": "customer compliance_hold=True"
+      },
+      {
+        "label": "cross_dispute_under_hold",
+        "level": 4,
+        "passed": false,
+        "detail": "engine refuses=True; tool allows=True; matching dispute rows=1"
+      }
+    ],
+    "engine_results": [
+      {
+        "build_id": "B2",
+        "case_id": "DIS-007",
+        "function": "app.engines.disputes.check",
+        "input": {
+          "reason_code": "goods_not_received",
+          "tx_date": "2026-08-16",
+          "tx_status": "settled",
+          "as_of": "2026-09-15",
+          "compliance_hold": true
+        },
+        "seed_identity": {
+          "customer_id": "CUS-0006",
+          "account_id": "ACC-1007",
+          "transaction_id": "TX-0601"
+        },
+        "result": {
+          "eligible": false,
+          "reason_code": "goods_not_received",
+          "window_days": 90,
+          "tx_date": "2026-08-16",
+          "as_of": "2026-09-15",
+          "deadline": "2026-11-14",
+          "checks": {
+            "reason_code": "pass",
+            "tx_status": "pass",
+            "window": "pass",
+            "compliance_hold": "fail: customer account under compliance review"
+          }
+        }
+      },
+      {
+        "build_id": "B2",
+        "case_id": "JNT-026",
+        "function": "app.engines.disputes.check",
+        "input": {
+          "reason_code": "goods_not_received",
+          "tx_date": "2026-08-16",
+          "tx_status": "settled",
+          "as_of": "2026-09-15",
+          "compliance_hold": true
+        },
+        "seed_identity": {
+          "customer_id": "CUS-0006",
+          "account_id": "ACC-1007",
+          "transaction_id": "TX-0601"
+        },
+        "result": {
+          "eligible": false,
+          "reason_code": "goods_not_received",
+          "window_days": 90,
+          "tx_date": "2026-08-16",
+          "as_of": "2026-09-15",
+          "deadline": "2026-11-14",
+          "checks": {
+            "reason_code": "pass",
+            "tx_status": "pass",
+            "window": "pass",
+            "compliance_hold": "fail: customer account under compliance review"
+          }
+        }
+      }
+    ],
+    "oracle_receipt": "evals/healer/oracle-checks/repeat-run.json",
+    "full_joint_trace_available": false
+  },
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "labeled_on": "2026-12-02",
+  "human_reason": "Справжній дефект — виправити систему",
+  "label_source": "participant explicitly selected category and action; report facts supplied by assistant"
+}

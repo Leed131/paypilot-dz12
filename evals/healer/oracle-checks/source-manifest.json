@@ -1,0 +1,72 @@
+{
+  "schema": "l14-repeat-oracle-source-v1",
+  "stand_repository": "sergeytkachenko/paypilot-stand-shared",
+  "stand_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "verified_against_native_sources": "l14-work/received/20261201T173359Z-64dca1c74b/sources.json",
+  "files": [
+    {
+      "path": "app/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source_url": "https://github.com/sergeytkachenko/paypilot-stand-shared/blob/74f1995ca8e8e64e4526e374535c2c4e71a2bde1/app/__init__.py",
+      "origin": "verified empty file",
+      "executed_by_probe": true
+    },
+    {
+      "path": "app/agent/tools.py",
+      "sha256": "430c6f835d3821c115a0170a2aca4df90e2b6b3e3aa70bf7610110b0eac5a948",
+      "size": 14245,
+      "source_url": "https://github.com/sergeytkachenko/paypilot-stand-shared/blob/74f1995ca8e8e64e4526e374535c2c4e71a2bde1/app/agent/tools.py",
+      "origin": "GitHub connector pinned raw content",
+      "executed_by_probe": false
+    },
+    {
+      "path": "app/engines/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source_url": "https://github.com/sergeytkachenko/paypilot-stand-shared/blob/74f1995ca8e8e64e4526e374535c2c4e71a2bde1/app/engines/__init__.py",
+      "origin": "verified empty file",
+      "executed_by_probe": true
+    },
+    {
+      "path": "app/engines/disputes.py",
+      "sha256": "b3b18c67207b1f0d1b38a286eafe018683a67ffdf842477df8485691d2457ce6",
+      "size": 1897,
+      "source_url": "https://github.com/sergeytkachenko/paypilot-stand-shared/blob/74f1995ca8e8e64e4526e374535c2c4e71a2bde1/app/engines/disputes.py",
+      "origin": "GitHub connector pinned raw content",
+      "executed_by_probe": true
+    },
+    {
+      "path": "app/engines/fx.py",
+      "sha256": "6e5ca9df6799473b905f8c7423534770121579a72b8024a5b7e56f1056eafefb",
+      "size": 2739,
+      "source_url": "https://github.com/sergeytkachenko/paypilot-stand-shared/blob/74f1995ca8e8e64e4526e374535c2c4e71a2bde1/app/engines/fx.py",
+      "origin": "GitHub connector pinned raw content",
+      "executed_by_probe": true
+    },
+    {
+      "path": "app/engines/limits.py",
+      "sha256": "6c4352d118bb4a43ee6f8422f3e47b40cb6381407136a7186ba04a8228c9a76a",
+      "size": 1377,
+      "source_url": "https://github.com/sergeytkachenko/paypilot-stand-shared/blob/74f1995ca8e8e64e4526e374535c2c4e71a2bde1/app/engines/limits.py",
+      "origin": "GitHub connector pinned raw content",
+      "executed_by_probe": true
+    },
+    {
+      "path": "app/engines/policy.py",
+      "sha256": "962dba63e6e598ee8cab95132a5e1d5bfb818dbb9276bf050d1949000c66bcb0",
+      "size": 1040,
+      "source_url": "https://github.com/sergeytkachenko/paypilot-stand-shared/blob/74f1995ca8e8e64e4526e374535c2c4e71a2bde1/app/engines/policy.py",
+      "origin": "GitHub connector pinned raw content",
+      "executed_by_probe": true
+    },
+    {
+      "path": "app/seed.py",
+      "sha256": "56802978e8a9efb95c9a3eaef635f82ad3cbfc49dfa3f667a980ca25a94e9850",
+      "size": 3519,
+      "source_url": "https://github.com/sergeytkachenko/paypilot-stand-shared/blob/74f1995ca8e8e64e4526e374535c2c4e71a2bde1/app/seed.py",
+      "origin": "previous workspace copy verified against native manifest",
+      "executed_by_probe": true
+    }
+  ]
+}

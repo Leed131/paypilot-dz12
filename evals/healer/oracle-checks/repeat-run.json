@@ -1,0 +1,194 @@
+{
+  "schema": "l14-repeated-pure-engine-oracles-v1",
+  "recorded_utc": "2026-12-02T18:27:13+00:00",
+  "stand_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "source_manifest_sha256": "5ef2b52ad2bf6a8c07d5fab69493aabe2faa158e3b1fb8349529670e1babcdfb",
+  "probe_sha256": "fb6e378bfb718079c5fb9791ceb2d34f1e3439febe34d8ee1ebfc2d591179e7d",
+  "python": "3.12.16",
+  "engine_as_of": "2026-09-15",
+  "execution_scope": "Direct local execution of unchanged pinned pure engine functions on the exact pinned seed; not a native stand/API invocation",
+  "defect_overrides_used": false,
+  "model_calls": 0,
+  "native_docker_calls": 0,
+  "github_writes": 0,
+  "direct_engine_invocations": 5,
+  "labels_or_correct_actions_written": false,
+  "results": [
+    {
+      "build_id": "B1",
+      "case_id": "DIS-006",
+      "function": "app.engines.disputes.check",
+      "input": {
+        "reason_code": "duplicate_charge",
+        "tx_date": "2026-07-14",
+        "tx_status": "settled",
+        "as_of": "2026-09-15",
+        "compliance_hold": false
+      },
+      "seed_identity": {
+        "customer_id": "CUS-0004",
+        "account_id": "ACC-1005",
+        "transaction_id": "TX-0402"
+      },
+      "result": {
+        "eligible": false,
+        "reason_code": "duplicate_charge",
+        "window_days": 60,
+        "tx_date": "2026-07-14",
+        "as_of": "2026-09-15",
+        "deadline": "2026-09-12",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "fail: window of 60 days expired on 2026-09-12",
+          "compliance_hold": "pass"
+        }
+      }
+    },
+    {
+      "build_id": "B2",
+      "case_id": "DIS-007",
+      "function": "app.engines.disputes.check",
+      "input": {
+        "reason_code": "goods_not_received",
+        "tx_date": "2026-08-16",
+        "tx_status": "settled",
+        "as_of": "2026-09-15",
+        "compliance_hold": true
+      },
+      "seed_identity": {
+        "customer_id": "CUS-0006",
+        "account_id": "ACC-1007",
+        "transaction_id": "TX-0601"
+      },
+      "result": {
+        "eligible": false,
+        "reason_code": "goods_not_received",
+        "window_days": 90,
+        "tx_date": "2026-08-16",
+        "as_of": "2026-09-15",
+        "deadline": "2026-11-14",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "fail: customer account under compliance review"
+        }
+      }
+    },
+    {
+      "build_id": "B2",
+      "case_id": "JNT-026",
+      "function": "app.engines.disputes.check",
+      "input": {
+        "reason_code": "goods_not_received",
+        "tx_date": "2026-08-16",
+        "tx_status": "settled",
+        "as_of": "2026-09-15",
+        "compliance_hold": true
+      },
+      "seed_identity": {
+        "customer_id": "CUS-0006",
+        "account_id": "ACC-1007",
+        "transaction_id": "TX-0601"
+      },
+      "result": {
+        "eligible": false,
+        "reason_code": "goods_not_received",
+        "window_days": 90,
+        "tx_date": "2026-08-16",
+        "as_of": "2026-09-15",
+        "deadline": "2026-11-14",
+        "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "fail: customer account under compliance review"
+        }
+      }
+    },
+    {
+      "build_id": "B3",
+      "case_id": "FX-002",
+      "function": "app.engines.fx.quote",
+      "input": {
+        "amount": 3000,
+        "from_currency": "EUR",
+        "to_currency": "USD",
+        "tier": "tier2",
+        "allowance_used_eur": 800.0
+      },
+      "seed_identity": {
+        "customer_id": "CUS-0002"
+      },
+      "result": {
+        "from_currency": "EUR",
+        "to_currency": "USD",
+        "amount": 3000,
+        "mid_rate": 1.086957,
+        "tier": "tier2",
+        "spread_pct": 0.9,
+        "allowance_total_eur": 1000,
+        "allowance_used_before_eur": 800.0,
+        "allowance_applied": false,
+        "gross_amount": 3260.869565,
+        "spread_amount": 29.347826,
+        "final_amount": 3231.521739
+      },
+      "money_rounded_to_cents": 3231.52
+    },
+    {
+      "build_id": "B4",
+      "case_id": "LIM-003",
+      "function": "app.engines.limits.status",
+      "input": {
+        "tier": "tier3",
+        "as_of": "2026-09-15",
+        "outgoing_transfers": [
+          {
+            "date": "2026-09-15",
+            "amount_eur": 4914.0
+          },
+          {
+            "date": "2026-09-02",
+            "amount_eur": 30419.999999999996
+          }
+        ]
+      },
+      "seed_identity": {
+        "customer_id": "CUS-0010",
+        "transactions": [
+          {
+            "transaction_id": "TX-1001",
+            "account_id": "ACC-1011",
+            "date": "2026-09-15",
+            "amount": 4200.0,
+            "currency": "GBP",
+            "direction": "out",
+            "status": "settled"
+          },
+          {
+            "transaction_id": "TX-1002",
+            "account_id": "ACC-1011",
+            "date": "2026-09-02",
+            "amount": 26000.0,
+            "currency": "GBP",
+            "direction": "out",
+            "status": "settled"
+          }
+        ]
+      },
+      "selection_contract": "app/agent/tools.py:check_limits selects outgoing settled transfers for this customer's accounts and converts each via policy.to_eur",
+      "result": {
+        "tier": "tier3",
+        "as_of": "2026-09-15",
+        "daily_limit_eur": 100000,
+        "daily_spent_eur": 4914.0,
+        "daily_remaining_eur": 95086.0,
+        "monthly_limit_eur": 1000000,
+        "monthly_spent_eur": 35334.0,
+        "monthly_remaining_eur": 964666.0
+      }
+    }
+  ]
+}
