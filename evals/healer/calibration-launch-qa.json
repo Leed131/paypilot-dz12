@@ -1,0 +1,52 @@
+{
+  "schema": "l14-one-shot-calibration-local-validation-v1",
+  "workflow_sha256": "d91649c21dadb89a3823b8cf559348cbfb07008920ae08f9ffa2b113840a8a6e",
+  "status": "local draft only; both commit placeholders remain",
+  "checks": {
+    "yaml_parsed": true,
+    "inline_python_compiled": true,
+    "shell_blocks_syntax_checked": true,
+    "action_pins_full_sha": true,
+    "contents_read_only": true,
+    "single_paid_step": true
+  },
+  "synthetic_git_intent_checks": [
+    {
+      "case": "valid",
+      "result": "accepted"
+    },
+    {
+      "case": "modified_launch",
+      "result": "refused"
+    },
+    {
+      "case": "mixed_commit",
+      "result": "refused"
+    },
+    {
+      "case": "wrong_pin",
+      "result": "refused"
+    },
+    {
+      "case": "wrong_call_count",
+      "result": "refused"
+    },
+    {
+      "case": "unknown_launch_field",
+      "result": "refused"
+    },
+    {
+      "case": "multi_commit_push",
+      "result": "refused"
+    },
+    {
+      "case": "rerun",
+      "result": "refused"
+    }
+  ],
+  "model_calls": 0,
+  "provider_requests": 0,
+  "github_writes": 0,
+  "native_docker_calls": 0,
+  "inherited_integration_files_modified": false
+}
