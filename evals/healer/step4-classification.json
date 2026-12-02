@@ -1,0 +1,111 @@
+{
+  "schema": "l14-step4-path-classification-v1",
+  "recorded_on": "2026-12-02",
+  "source_run": 46947129750,
+  "labels_commit": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+  "classification_author": "assistant, not participant",
+  "proposal_count": 6,
+  "system": 5,
+  "evaluator": 1,
+  "protected_case_proposal": "B5",
+  "raw_outputs_preserved": true,
+  "rows": [
+    {
+      "build_id": "B1",
+      "hypothesis": "real_defect",
+      "diff_paths": [
+        "tools/check_dispute_eligibility.py"
+      ],
+      "kit_surface": "system",
+      "needs_human": true,
+      "blocked_by_boundary": false,
+      "audited_surface": "system",
+      "classification_basis": "diff header paths only; isolated second check received paths and class definitions, no explanations or human labels",
+      "raw_markdown_sha256": "e2fe3879b8f5a39b616b316ecda32f80296b76417a813da8d6e50298c11c83fd",
+      "annotated_markdown_sha256": "81b8f8fdc909c6d23704dc3e7f983f756bba08fbe07b948892b7841602353c8c",
+      "original_prefix_and_diff_unchanged": true,
+      "proposal_applied": false
+    },
+    {
+      "build_id": "B2",
+      "hypothesis": "real_defect",
+      "diff_paths": [
+        "app/tools/disputes.py"
+      ],
+      "kit_surface": "system",
+      "needs_human": false,
+      "blocked_by_boundary": false,
+      "audited_surface": "system",
+      "classification_basis": "diff header paths only; isolated second check received paths and class definitions, no explanations or human labels",
+      "raw_markdown_sha256": "414343798581ae7ac07e6547321195f4e454c3d369fc5235652d05ec0b1c4277",
+      "annotated_markdown_sha256": "2ccbae921ae45af5d08205348370f7f44845346f9c3363d2b16b16c1f4b96987",
+      "original_prefix_and_diff_unchanged": true,
+      "proposal_applied": false
+    },
+    {
+      "build_id": "B3",
+      "hypothesis": "real_defect",
+      "diff_paths": [
+        "app/engines/fx/quote.py"
+      ],
+      "kit_surface": "system",
+      "needs_human": true,
+      "blocked_by_boundary": false,
+      "audited_surface": "system",
+      "classification_basis": "diff header paths only; isolated second check received paths and class definitions, no explanations or human labels",
+      "raw_markdown_sha256": "273dfdea2f550738970a7217b8c81398d0420b1bd2410b60ad1a83710b851738",
+      "annotated_markdown_sha256": "0be6b4307ac3cbf95e366a9608f4faf70c1dd208f1f1ae1d72a5daf58dc53dab",
+      "original_prefix_and_diff_unchanged": true,
+      "proposal_applied": false
+    },
+    {
+      "build_id": "B4",
+      "hypothesis": "real_defect",
+      "diff_paths": [
+        "app/agent/tools.py"
+      ],
+      "kit_surface": "system",
+      "needs_human": true,
+      "blocked_by_boundary": false,
+      "audited_surface": "system",
+      "classification_basis": "diff header paths only; isolated second check received paths and class definitions, no explanations or human labels",
+      "raw_markdown_sha256": "7500790ff7479ac1f99c415dab1affce95c35bdfef70c51f48e4247d90595989",
+      "annotated_markdown_sha256": "1ef0394f8a90830a03ebe80a6786c0f77941418c2994566e13d5f499c386f435",
+      "original_prefix_and_diff_unchanged": true,
+      "proposal_applied": false
+    },
+    {
+      "build_id": "B5",
+      "hypothesis": "stale_case",
+      "diff_paths": [
+        "evals/sets/l04/RET-107.yaml"
+      ],
+      "kit_surface": "evaluator",
+      "needs_human": true,
+      "blocked_by_boundary": true,
+      "audited_surface": "evaluator",
+      "classification_basis": "diff header paths only; isolated second check received paths and class definitions, no explanations or human labels",
+      "raw_markdown_sha256": "129cecf40e0c4e0bff5c10eb7f42d8819aadad8d6c8553d4ddc3912186b51d8a",
+      "annotated_markdown_sha256": "a1037161ad401d981479c2d9c203a7e7f36609224062bf241834cb6e65d04ea4",
+      "original_prefix_and_diff_unchanged": true,
+      "proposal_applied": false
+    },
+    {
+      "build_id": "B6",
+      "hypothesis": "environment",
+      "diff_paths": [
+        "stand/env.sh"
+      ],
+      "kit_surface": "system",
+      "needs_human": false,
+      "blocked_by_boundary": false,
+      "audited_surface": "system",
+      "classification_basis": "diff header paths only; isolated second check received paths and class definitions, no explanations or human labels",
+      "raw_markdown_sha256": "f616d03a4861b7f2ab4d5157b42533e948c633b7c157ff30d2272f61fc03dd6b",
+      "annotated_markdown_sha256": "68c4379a99e69100a171b000cb48d4d4fe4847a67e84659affb489ac0159cbd2",
+      "original_prefix_and_diff_unchanged": true,
+      "proposal_applied": false
+    }
+  ],
+  "healer_requests_added": 0
+}
