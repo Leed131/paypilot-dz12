@@ -1,0 +1,32 @@
+{
+  "run_id": 46959192412,
+  "artifact_id": 15649085771,
+  "artifact_sha256": "ca0c62de2288e1246392300c599a96484799142561be659e6cdacea387b7a794",
+  "files": [
+    {
+      "path": "before.json",
+      "sha256": "cba161a576ff47529e97376e2a8f704c42fc54b665e16b0109230c99aeb83afa",
+      "bytes": 55
+    },
+    {
+      "path": "plan.json",
+      "sha256": "c9b0b04df75601f1c27c3732b2b151a7cdf4a21c23986627b51bfebf2e6fcacd",
+      "bytes": 987
+    },
+    {
+      "path": "record-validation.json",
+      "sha256": "a7c4f0044eeaad9dbba251867df447f201ec74d8273946cf772904daf7f71118",
+      "bytes": 297
+    },
+    {
+      "path": "report-location.json",
+      "sha256": "6145866d504b89b50470b332b902d16765834cbb87674c2da4d42b20a8e0ece1",
+      "bytes": 164
+    },
+    {
+      "path": "report.json",
+      "sha256": "b11b3be87be12c365fa6ccba4854601a7952321f231ca48a8872fe1afb275427",
+      "bytes": 20942
+    }
+  ]
+}
