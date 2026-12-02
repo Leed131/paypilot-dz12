@@ -2,7 +2,7 @@ name: eval-gate
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, lab/healer-calibration]
   workflow_dispatch:
     inputs:
       layer:
@@ -155,7 +155,7 @@ jobs:
     outputs:
       comment_sha256: ${{ steps.comment_identity.outputs.sha256 }}
     env:
-      L14_TRUSTED_COMMIT: "c939f4fb2e9b656692073c772912942fdfb2fe0a"
+      L14_TRUSTED_COMMIT: "09110b393cfc931018ed03b40110b9450984b333"
       L14_LABELS_COMMIT: "dbdc4b1baada928087b8dc7c6438e3bca99c7d16"
     steps:
       - name: Checkout reviewed code, never candidate executable code
@@ -182,6 +182,7 @@ jobs:
           --labels-commit "$L14_LABELS_COMMIT"
       - name: Run baseline review with the approved provider
         env:
+          PR_BODY: ${{ github.event.pull_request.body }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ANTHROPIC_API_KEY: ""
           OPENAI_API_KEY: ""
