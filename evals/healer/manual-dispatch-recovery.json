@@ -1,0 +1,16 @@
+{
+  "schema": "l14-manual-dispatch-recovery-preflight-v1",
+  "cause": "No registered run or check after push or draft PR opened. Cause unknown; no model outcome inferred.",
+  "prior_launch_commit": "73b54e109abdc75d5e1ab48096bd31d4638d625b",
+  "draft_pr": 4,
+  "entry": "Existing eval-gate workflow_dispatch UI, branch lab/healer-calibration, layer daily",
+  "inherited_daily_release_deploy_equal": true,
+  "manual_guard_compiles": true,
+  "calibration_permissions": {
+    "contents": "read"
+  },
+  "logical_healer_calls_planned": 12,
+  "manual_runs_authorized": 1,
+  "rerun_attempts_refused": true,
+  "note": "Press Run workflow once only. Recovery trigger, not a second calibration. Model responses still unobserved."
+}

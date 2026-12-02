@@ -15,7 +15,7 @@ concurrency:
 jobs:
   calibrate:
     name: calibrate-six-labeled-builds
-    if: github.repository == 'Leed131/paypilot-dz12' && github.event_name == 'pull_request' && github.event.action == 'opened' && github.event.pull_request.head.ref == 'lab/healer-calibration' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && github.run_attempt == 1
+    if: false # Superseded: use explicit manual eval-gate dispatch on the laboratory branch.
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
