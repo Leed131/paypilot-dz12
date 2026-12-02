@@ -1,56 +1,32 @@
-# One-shot six-build calibration launch
+# Six-build calibration: opened-PR fallback
 
-Local preparation only. This workflow has not been published or run and makes no model calls during local verification. It does not modify the existing `eval-gate.yml`.
+This local adaptation makes no provider request, GitHub mutation or change to the existing `eval-gate.yml`.
 
-## Reviewed source and sealed labels
+The original explicit launch commit was published through the connector, but root observed no registered Actions run or check after waiting and checking the API and Actions page. This fallback removes the push trigger. It uses only `pull_request: opened` for the same-repository branch `lab/healer-calibration` targeting `main`. Root opens one draft integration PR and keeps it unmerged. Draft status does not suppress the job. `synchronize`, `reopened` and later GitHub run attempts cannot invoke this calibration job.
 
-Publish these reviewed files in a source commit before launching:
+## Frozen inputs and executable code
 
-- `ci/l14_guard.py`, `ci/l14_compute.py`, `ci/l14_score.py` from `l14-work/integration/ci/`.
-- Unmodified `evals/agent/triage.py` and `scripts/heal_report.py` from kit `3fb257426689730589e56e052a4c958f0aac5518`.
+- Reviewed integration source: `c939f4fb2e9b656692073c772912942fdfb2fe0a`.
+- Complete six-label seal: `dbdc4b1baada928087b8dc7c6438e3bca99c7d16`.
+- Original launch intent: `73b54e109abdc75d5e1ab48096bd31d4638d625b`.
 
-The agent and scorer hashes are enforced by the existing guards. No instructor labels, scores or proposals are needed.
+The job checks out executable code only from the reviewed source pin. The cohort checkout uses the exact `pull_request.head.sha`, not the workflow's synthetic merge SHA. Source and labels must precede the pinned launch commit, which must be an ancestor of that PR head. The original launch commit must add only `evals/healer/run-calibration.json`, and the current file must match its original bytes exactly. The unchanged intent still specifies six builds, twelve logical calls and a maximum of forty-eight provider attempts.
 
-Replace the two workflow placeholders with that source commit and the actual commit containing all six human labels and raw reports. The labels commit must contain no proposal files. Publish the workflow **before** creating the launch file. Neither ordinary commits nor edits to this workflow start calibration.
+Human label, action, rationale, date and source fields are excluded recursively from the physically separate model bundle. The complete ground-truth JSONL stays outside that bundle. Human labels are joined back only in trusted, non-model scoring. The unmodified kit agent and scorer retain their previously reviewed SHA checks.
 
-## Explicit launch
+## Activation and replay boundary
 
-Once the complete labels, executable source and surface-audit rule have been reviewed and committed, create `evals/healer/run-calibration.json` as the **only file** in a new commit on `lab/healer-calibration`. Use this exact schema with the real pins and a unique intent ID:
+1. Root confirms the original push invocation still has no Actions run, then publishes this reviewed fallback workflow. Do not edit the existing launch file.
+2. Open **one draft PR** from `lab/healer-calibration` to `main`. Keep it unmerged.
+3. Observe that first run and download `l14-calibration-<run_id>` once. Preserve partial attempts if the model step stops.
+4. Keep that PR open. Do not create a second PR for this intent, rerun a job or replay an old push commit. A later fresh PR would be a new `opened` event; this workflow does not claim a cross-PR durable lock.
 
-```json
-{
-  "schema": "l14-six-build-calibration-intent-v1",
-  "intent_id": "l14-six-YYYYMMDD-01",
-  "source_commit": "<reviewed source commit, 40 lowercase hex characters>",
-  "labels_commit": "<sealed six-label commit, 40 lowercase hex characters>",
-  "cohort_size": 6,
-  "logical_calls": 12,
-  "provider_request_upper_bound": 48
-}
-```
+Removing the push trigger does not cancel an old workflow snapshot already queued by GitHub. Root continues watching for a delayed original push run and stops it before a second provider invocation. Concurrency serializes jobs but is not a deduplication database.
 
-Push that single launch commit once. The workflow refuses a mixed commit, a modified or deleted launch file, a multi-commit push, and GitHub run attempts after the first. It also checks both pinned commits are ancestors of the launch revision. To prevent an accidental second run, leave the launch file in place after collecting the artifact. Do not delete and recreate it or replay its commit. A genuinely new invocation after an error requires a fresh reviewed plan and a deliberately changed trigger; it is not an automatic retry.
+## Outputs and permissions
 
-The paid step calls `l14_compute.py calibrate` with `L14_ALLOW_CALIBRATION=explicit-once`. Twelve logical calls are planned: one triage and one heal per B1–B6. The unchanged kit may make four provider attempts per logical call, so the declared upper bound is 48 HTTP attempts. `provider-attempts.json` records actual attempts and available usage; do not report twelve successful calls if the job stops early. No forecast or human time is inferred.
+The GitHub token has only `contents: read`; checkout does not persist credentials. The paid step receives only the existing `OPENROUTER_API_KEY` provider secret; other provider keys and GitHub token environment variables are blank. It runs `l14_compute.py calibrate` with `L14_ALLOW_CALIBRATION=explicit-once`, making one triage and one heal call per B1–B6. The kit may attempt each call four times. `provider-attempts.json` records actual attempts and available usage; twelve planned logical calls are not twelve verified successful responses.
 
-The job allows 60 minutes to accommodate the starter's existing per-request timeout and retry budget. A caught compute/scoring error proceeds to artifact upload; a forcibly cancelled run or lost hosted runner cannot guarantee that upload, so inspect the first run before planning any replacement.
+The artifact contains launch identity, label-free input hashes, raw or partial responses, proposals, HTTP-attempt evidence and provisional kit scores, even after a caught compute/scoring error. Forced cancellation or runner loss cannot guarantee upload. This job applies no diff, writes no PR or repository file and has no deployment step. Root audits actual target/diff paths before publishing final FHR or matrix.
 
-## Permission and data boundaries
-
-The GitHub token has only `contents: read`; checkout does not persist credentials. The model step receives the existing repository's `OPENROUTER_API_KEY`, with other provider keys and GitHub token environment variables blank. It runs only code from the reviewed source pin. The event checkout is read as evidence, never executed.
-
-`l14_guard.py` creates a physically separate bundle without the ground-truth JSONL and recursively strips human label/action/reason/date/source fields. The model has no file tools. Human labels are joined back only in the following trusted, non-model scoring step. An artifact contains the launch receipt, input manifest, raw or partial model outputs, HTTP attempt audit, proposals and provisional kit scores. Neither the repository nor any PR is written by this workflow; no diff is applied and there is no deploy.
-
-The artifact is named `l14-calibration-<run_id>` and is uploaded even when the compute/scoring step fails. Download it once and preserve partial attempts instead of rerunning. The official raw scores remain evidence; every proposed target/diff still needs the predeclared manual surface audit before final FHR or matrix is published. This six-build calibration is separate from the two-call PR comment demonstration.
-
-## Root activation sequence
-
-1. Commit and freeze the complete participant label file.
-2. Commit reviewed integration source and the manual surface rule.
-3. Replace both workflow pins, review this file and publish it without a launch file.
-4. Create only the launch JSON in a new commit and update the branch once.
-5. Observe the one resulting Actions run, preserve its artifact and audit real outputs.
-
-No live provider, GitHub-write or native-Docker operation is part of this local implementation task.
-
-`python3 l14-work/calibration-ci/validate_local.py` uses locally installed PyYAML to parse the workflow and runs eight synthetic Git-history checks without network access. The live job needs only Git and the hosted runner's Python standard library.
+`python3 l14-work/calibration-ci/validate_local.py` parses the workflow and exercises synthetic Git/event histories without network access. The live job needs only Git and the hosted runner's Python standard library. The local validator uses the already installed PyYAML.

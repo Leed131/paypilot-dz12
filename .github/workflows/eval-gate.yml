@@ -140,3 +140,171 @@ jobs:
     steps:
       - name: Require an explicitly authorized deployment implementation
         run: python -c "raise SystemExit('No automatic deployment is authorized by the current judge trust decision.')"
+
+
+  # The complete human cohort is sealed before any model output.
+  # Read-only compute and a separate fixed PR-comment publisher.
+  triage:
+    name: triage
+    needs: daily
+    if: failure() && github.event_name == 'pull_request' && needs.daily.result == 'failure' && github.event.pull_request.head.repo.full_name == github.repository && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      comment_sha256: ${{ steps.comment_identity.outputs.sha256 }}
+    env:
+      L14_TRUSTED_COMMIT: "c939f4fb2e9b656692073c772912942fdfb2fe0a"
+      L14_LABELS_COMMIT: "dbdc4b1baada928087b8dc7c6438e3bca99c7d16"
+    steps:
+      - name: Checkout reviewed code, never candidate executable code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.L14_TRUSTED_COMMIT }}
+          path: trusted
+          persist-credentials: false
+      - name: Checkout candidate data and history
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Download this run's actual daily report
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: eval-report
+          path: _l14-daily
+      - name: Verify six committed labels and prepare label-free model bundle
+        run: >-
+          python3 trusted/ci/l14_guard.py --root candidate
+          --agent trusted/evals/agent/triage.py --out _l14-bundle
+          --labels-commit "$L14_LABELS_COMMIT"
+      - name: Run baseline review with the approved provider
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ANTHROPIC_API_KEY: ""
+          OPENAI_API_KEY: ""
+          TRIAGE_MODEL: anthropic/claude-haiku-5.5
+          GITHUB_TOKEN: ""
+          GH_TOKEN: ""
+          L14_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: >-
+          python3 trusted/ci/l14_compute.py review --bundle _l14-bundle
+          --out _l14-output --report _l14-daily/report.json
+          --run-url "$L14_RUN_URL" --run-id "$GITHUB_RUN_ID"
+      - name: Bind the comment artifact to producer output
+        id: comment_identity
+        run: |
+          python3 - <<'PYCODE'
+          import hashlib, os
+          from pathlib import Path
+          raw = Path("_l14-output/comment.md").read_bytes()
+          assert len(raw) <= 32000
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("sha256=" + hashlib.sha256(raw).hexdigest() + "\n")
+          PYCODE
+      - name: Preserve bounded comment for the isolated publisher
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: l14-comment-${{ github.run_id }}
+          path: _l14-output/comment.md
+          if-no-files-found: error
+          retention-days: 30
+      - name: Preserve raw review and HTTP attempt audit, even after errors
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: l14-triage-evidence
+          path: _l14-output/
+          if-no-files-found: warn
+          retention-days: 30
+
+  triage-comment:
+    name: triage-comment
+    needs: [daily, triage]
+    if: always() && github.event_name == 'pull_request' && needs.daily.result == 'failure' && needs.triage.result == 'success' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Download only the bounded comment artifact from this run
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: l14-comment-${{ github.run_id }}
+          path: _l14-comment
+      - name: Publish comment as inert data, without any checkout
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EXPECTED_COMMENT_SHA256: ${{ needs.triage.outputs.comment_sha256 }}
+        run: |
+          python3 - <<'PYCODE'
+          """Fixed no-checkout PR comment publisher; model output is data, never code."""
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import urllib.request
+
+          REPO = "Leed131/paypilot-dz12"
+          API = "https://api.github.com/repos/" + REPO
+
+          def require(ok, message):
+              if not ok:
+                  raise ValueError(message)
+
+          def make_body(raw, run_id):
+              text = raw.decode("utf-8")
+              require(len(raw) <= 32000 and "\0" not in text, "Comment artifact is oversized or invalid.")
+              longest = max([len(s) for s in re.findall(chr(96) + "+", text)] + [2])
+              fence = chr(96) * (longest + 1)
+              return ("<!-- l14-triage run=" + run_id + " -->\n"
+                      "### CI triage — proposal only\n\n" + fence + "text\n" + text + "\n" + fence +
+                      "\n\n[Current eval-report](https://github.com/" + REPO + "/actions/runs/" + run_id + ")\n")
+
+          def api(method, suffix, token, body=None):
+              patterns = {"GET": r"/issues/\d+/comments\?per_page=100", "POST": r"/issues/\d+/comments", "PATCH": r"/issues/comments/\d+"}
+              require(method in patterns and re.fullmatch(patterns[method], suffix), "Unsupported GitHub endpoint.")
+              data = None if body is None else json.dumps(body).encode()
+              request = urllib.request.Request(API + suffix, data=data, method=method,
+                  headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
+                           "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json"})
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  return json.load(response)
+
+          def main():
+              event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+              pull = event.get("pull_request", {})
+              require(os.environ.get("GITHUB_EVENT_NAME") == "pull_request", "Only pull_request publication is supported.")
+              require(event.get("repository", {}).get("full_name") == REPO
+                      and pull.get("head", {}).get("repo", {}).get("full_name") == REPO,
+                      "Only trusted same-repository PRs are supported.")
+              number, run_id = event.get("number"), os.environ.get("GITHUB_RUN_ID", "")
+              require(type(number) is int and number > 0 and run_id.isdigit(), "Missing authoritative PR/run identity.")
+              comment_path = Path("_l14-comment/comment.md")
+              require(comment_path.is_file() and not comment_path.is_symlink() and comment_path.stat().st_size <= 32000,
+                      "Comment artifact must be a bounded regular file.")
+              raw = comment_path.read_bytes()
+              expected = os.environ.get("EXPECTED_COMMENT_SHA256", "")
+              require(re.fullmatch(r"[a-f0-9]{64}", expected)
+                      and hashlib.sha256(raw).hexdigest() == expected, "Comment artifact identity mismatch.")
+              token = os.environ["GITHUB_TOKEN"]
+              body = make_body(raw, run_id)
+              marker = "<!-- l14-triage run=" + run_id + " -->"
+              existing = api("GET", "/issues/" + str(number) + "/comments?per_page=100", token)
+              own = [c for c in existing if c.get("user", {}).get("login") == "github-actions[bot]"
+                     and str(c.get("body", "")).startswith(marker)]
+              require(len(own) <= 1, "Ambiguous existing comment; do not duplicate or overwrite another comment.")
+              if own:
+                  comment_id = own[0].get("id")
+                  require(type(comment_id) is int, "Invalid existing comment identity.")
+                  api("PATCH", "/issues/comments/" + str(comment_id), token, {"body": body})
+              else:
+                  api("POST", "/issues/" + str(number) + "/comments", token, {"body": body})
+              print("Published one bounded, data-only triage comment.")
+
+          if __name__ == "__main__":
+              main()
+          PYCODE

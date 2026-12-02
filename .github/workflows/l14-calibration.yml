@@ -1,9 +1,9 @@
 name: l14-calibration
 
 on:
-  push:
-    branches: [lab/healer-calibration]
-    paths: [evals/healer/run-calibration.json]
+  pull_request:
+    types: [opened]
+    branches: [main]
 
 permissions:
   contents: read
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   calibrate:
     name: calibrate-six-labeled-builds
-    if: github.repository == 'Leed131/paypilot-dz12' && github.event_name == 'push' && github.ref == 'refs/heads/lab/healer-calibration' && github.run_attempt == 1
+    if: github.repository == 'Leed131/paypilot-dz12' && github.event_name == 'pull_request' && github.event.action == 'opened' && github.event.pull_request.head.ref == 'lab/healer-calibration' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -23,6 +23,7 @@ jobs:
     env:
       L14_TRUSTED_COMMIT: "c939f4fb2e9b656692073c772912942fdfb2fe0a"
       L14_LABELS_COMMIT: "dbdc4b1baada928087b8dc7c6438e3bca99c7d16"
+      L14_LAUNCH_COMMIT: "73b54e109abdc75d5e1ab48096bd31d4638d625b"
     steps:
       - name: Checkout reviewed code without persisted credentials
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -30,14 +31,14 @@ jobs:
           ref: ${{ env.L14_TRUSTED_COMMIT }}
           path: trusted
           persist-credentials: false
-      - name: Checkout the launch commit as data and full cohort history
+      - name: Checkout the exact same-repository PR head as data and full cohort history
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
           path: cohort
           fetch-depth: 0
           persist-credentials: false
-      - name: Require a new explicit launch file and preserve launch identity
+      - name: Verify the original launch commit and bind this opened PR to its unchanged intent
         shell: bash
         run: |
           python3 - <<'PYCODE'
@@ -52,26 +53,36 @@ jobs:
               if not ok:
                   raise ValueError(message)
 
+          def git_bytes(*args):
+              return subprocess.check_output(["git", "-C", "cohort", *args], stderr=subprocess.DEVNULL)
+
           def git(*args):
-              return subprocess.check_output(["git", "-C", "cohort", *args], stderr=subprocess.DEVNULL).decode().strip()
+              return git_bytes(*args).decode().strip()
 
           event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
           source = os.environ["L14_TRUSTED_COMMIT"]
           labels = os.environ["L14_LABELS_COMMIT"]
-          head = os.environ["GITHUB_SHA"]
-          require(all(re.fullmatch(r"[a-f0-9]{40}", item) for item in (source, labels, head)), "Replace both reviewed commit pins first.")
+          launch = os.environ["L14_LAUNCH_COMMIT"]
+          pull = event.get("pull_request", {})
+          head = pull.get("head", {}).get("sha", "")
+          require(all(re.fullmatch(r"[a-f0-9]{40}", item) for item in (source, labels, launch, head)), "Invalid reviewed source, labels, launch or PR-head pin.")
+          require(os.environ["GITHUB_EVENT_NAME"] == "pull_request" and event.get("action") == "opened", "Only the first opened event may launch calibration.")
           require(os.environ["GITHUB_REPOSITORY"] == "Leed131/paypilot-dz12", "Wrong repository.")
-          require(os.environ["GITHUB_REF"] == "refs/heads/lab/healer-calibration", "Wrong branch.")
+          require(event.get("repository", {}).get("full_name") == "Leed131/paypilot-dz12" and pull.get("head", {}).get("repo", {}).get("full_name") == "Leed131/paypilot-dz12" and pull.get("base", {}).get("repo", {}).get("full_name") == "Leed131/paypilot-dz12", "Only a same-repository PR is authorized.")
+          require(pull.get("head", {}).get("ref") == "lab/healer-calibration" and pull.get("base", {}).get("ref") == "main", "Wrong PR branch or base.")
+          require(type(event.get("number")) is int and event["number"] > 0 and pull.get("number") == event["number"], "Missing authoritative PR identity.")
           require(os.environ["GITHUB_RUN_ATTEMPT"] == "1", "A rerun cannot repeat paid calibration.")
-          require(event.get("before") == git("rev-parse", "HEAD^") and event.get("after") == head == git("rev-parse", "HEAD"), "Launch must be one new commit on the observed branch head.")
-          require(git("diff", "--name-status", "HEAD^", "HEAD") == "A\tevals/healer/run-calibration.json", "Only a newly added launch file may trigger paid calibration; modifications, deletions and mixed commits are refused.")
-          git("merge-base", "--is-ancestor", labels, "HEAD")
-          git("merge-base", "--is-ancestor", source, "HEAD")
+          require(head == git("rev-parse", "HEAD"), "Evidence checkout must be the exact PR-head revision, not the synthetic merge SHA.")
+          git("merge-base", "--is-ancestor", launch, head)
+          git("merge-base", "--is-ancestor", labels, launch)
+          git("merge-base", "--is-ancestor", source, launch)
+          require(git("diff", "--name-status", launch + "^", launch) == "A\tevals/healer/run-calibration.json", "The original launch commit must add only the launch intent file.")
           actual_source = subprocess.check_output(["git", "-C", "trusted", "rev-parse", "HEAD"]).decode().strip()
           require(actual_source == source, "Reviewed executable source checkout differs from its pin.")
           path = Path("cohort/evals/healer/run-calibration.json")
           require(path.is_file() and not path.is_symlink() and path.stat().st_size <= 4096, "Launch intent must be a small regular file.")
           raw = path.read_bytes()
+          require(raw == git_bytes("show", launch + ":evals/healer/run-calibration.json"), "Launch intent changed after the pinned original launch commit.")
           intent = json.loads(raw)
           require(set(intent) == {"schema", "intent_id", "source_commit", "labels_commit", "cohort_size", "logical_calls", "provider_request_upper_bound"}, "Unexpected launch intent fields.")
           require(intent["schema"] == "l14-six-build-calibration-intent-v1", "Unsupported intent schema.")
@@ -82,8 +93,10 @@ jobs:
           audit = Path("_l14-calibration-audit")
           audit.mkdir(exist_ok=True)
           receipt = {"schema": "l14-six-build-calibration-launch-v1", "intent": intent,
-              "launch_sha256": hashlib.sha256(raw).hexdigest(), "launch_commit": head,
-              "parent_commit": event["before"], "github_run_id": os.environ["GITHUB_RUN_ID"],
+              "launch_sha256": hashlib.sha256(raw).hexdigest(), "launch_commit": launch,
+              "parent_commit": git("rev-parse", launch + "^"), "cohort_head_commit": head,
+              "trigger_mode": "pull_request_opened_fallback", "pull_request_number": event["number"],
+              "github_run_id": os.environ["GITHUB_RUN_ID"],
               "github_run_attempt": 1, "model": "anthropic/claude-haiku-5.5",
               "status": "explicit_intent_validated_before_model_calls", "model_calls_so_far": 0}
           (audit / "launch-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")

@@ -1,26 +1,31 @@
 {
-  "schema": "l14-one-shot-calibration-local-validation-v1",
-  "workflow_sha256": "d91649c21dadb89a3823b8cf559348cbfb07008920ae08f9ffa2b113840a8a6e",
-  "status": "local draft only; both commit placeholders remain",
+  "schema": "l14-opened-pr-calibration-local-validation-v1",
+  "workflow_sha256": "4dcf9229dbd58006631038a3cf11c4f71598cc827957cead419052edcf9cc975",
+  "status": "local fallback draft only; not published or executed live",
   "checks": {
     "yaml_parsed": true,
     "inline_python_compiled": true,
     "shell_blocks_syntax_checked": true,
     "action_pins_full_sha": true,
     "contents_read_only": true,
-    "single_paid_step": true
+    "single_paid_step": true,
+    "push_trigger_removed": true,
+    "opened_only": true,
+    "exact_pr_head_checkout": true,
+    "original_launch_blob_byte_equal": true,
+    "draft_pr_accepted": true
   },
-  "synthetic_git_intent_checks": [
+  "synthetic_git_event_checks": [
     {
       "case": "valid",
       "result": "accepted"
     },
     {
-      "case": "modified_launch",
+      "case": "modified_intent",
       "result": "refused"
     },
     {
-      "case": "mixed_commit",
+      "case": "mixed_original_launch",
       "result": "refused"
     },
     {
@@ -32,11 +37,23 @@
       "result": "refused"
     },
     {
-      "case": "unknown_launch_field",
+      "case": "wrong_checkout",
       "result": "refused"
     },
     {
-      "case": "multi_commit_push",
+      "case": "external_fork",
+      "result": "refused"
+    },
+    {
+      "case": "wrong_base",
+      "result": "refused"
+    },
+    {
+      "case": "synchronize",
+      "result": "refused"
+    },
+    {
+      "case": "wrong_launch_commit",
       "result": "refused"
     },
     {
@@ -48,5 +65,6 @@
   "provider_requests": 0,
   "github_writes": 0,
   "native_docker_calls": 0,
-  "inherited_integration_files_modified": false
+  "inherited_integration_files_modified": false,
+  "replay_limit": "No durable cross-PR lock; parent opens one PR and must not recreate it or replay the original push."
 }
