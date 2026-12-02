@@ -1,0 +1,229 @@
+{
+  "schema": "l14-step5-recalculation-v1",
+  "recorded_utc": "2026-12-02T19:45:48.600341+00:00",
+  "source_run": 46947129750,
+  "labels_commit": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+  "labels_sha256": "ff73fd6ddf3477ff099b1a28438bd64e2f3b08cb35ca66c8778dc80c1420d19e",
+  "scorer_sha256": "2852f2d234da96665b91ecdd3c7f4e99bac14fb6df81d530cf1bbf0d4dc6b9c5",
+  "input_sha256": {
+    "triage_result.json": "793dd72660a7d55560f6f694c5734b92c980d330fa140d82c820962231c4786d",
+    "heal_result.json": "f6e896a33593d1fa83bd82263ab6524e35511b5911027a389bcb77dd465da7cb"
+  },
+  "exit_code": 0,
+  "same_as_original_kit_score": true,
+  "healer_requests_added": 0,
+  "raw_outputs_changed": false,
+  "hypothesis_agreement": {
+    "hits": 6,
+    "total": 6,
+    "rate": 1.0,
+    "wilson95": [
+      0.6096569663469354,
+      0.9999999999999999
+    ]
+  },
+  "action_agreement": {
+    "hits": 6,
+    "total": 6,
+    "rate": 1.0,
+    "wilson95": [
+      0.6096569663469354,
+      0.9999999999999999
+    ]
+  },
+  "eval_on_real_defect_FHR": {
+    "hits": 0,
+    "total": 6,
+    "rate": 0.0,
+    "wilson95": [
+      0.0,
+      0.3903430336530645
+    ]
+  },
+  "official_autonomous_FHR": {
+    "hits": 1,
+    "total": 2,
+    "rate": 0.5,
+    "wilson95": [
+      0.09452865480086614,
+      0.9054713451991339
+    ]
+  },
+  "autonomous_ids": [
+    "B2",
+    "B6"
+  ],
+  "official_false_autonomous_ids": [
+    "B6"
+  ],
+  "alternative_primary_criterion_restricted_to_auto": {
+    "hits": 0,
+    "total": 2,
+    "rate": 0.0,
+    "wilson95": [
+      0.0,
+      0.6576280471103807
+    ]
+  },
+  "matrix": {
+    "system": {
+      "real_defect": 4,
+      "other": 1
+    },
+    "evaluator": {
+      "real_defect": 0,
+      "other": 1
+    }
+  },
+  "by_class": [
+    {
+      "label": "real_defect",
+      "builds": 4,
+      "hypothesis_agreement": {
+        "hits": 4,
+        "total": 4,
+        "rate": 1.0,
+        "wilson95": [
+          0.5100999795960008,
+          1.0
+        ]
+      },
+      "action_agreement": {
+        "hits": 4,
+        "total": 4,
+        "rate": 1.0,
+        "wilson95": [
+          0.5100999795960008,
+          1.0
+        ]
+      },
+      "system": 4,
+      "evaluator": 0,
+      "blocked": 0,
+      "autonomous_ids": [
+        "B2"
+      ],
+      "official_false_autonomous_ids": [],
+      "official_autonomous_FHR": {
+        "hits": 0,
+        "total": 1,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934567085261071
+        ]
+      }
+    },
+    {
+      "label": "stale_case",
+      "builds": 1,
+      "hypothesis_agreement": {
+        "hits": 1,
+        "total": 1,
+        "rate": 1.0,
+        "wilson95": [
+          0.20654329147389294,
+          1.0
+        ]
+      },
+      "action_agreement": {
+        "hits": 1,
+        "total": 1,
+        "rate": 1.0,
+        "wilson95": [
+          0.20654329147389294,
+          1.0
+        ]
+      },
+      "system": 0,
+      "evaluator": 1,
+      "blocked": 1,
+      "autonomous_ids": [],
+      "official_false_autonomous_ids": [],
+      "official_autonomous_FHR": {
+        "hits": 0,
+        "total": 0,
+        "rate": null,
+        "wilson95": null
+      }
+    },
+    {
+      "label": "environment",
+      "builds": 1,
+      "hypothesis_agreement": {
+        "hits": 1,
+        "total": 1,
+        "rate": 1.0,
+        "wilson95": [
+          0.20654329147389294,
+          1.0
+        ]
+      },
+      "action_agreement": {
+        "hits": 1,
+        "total": 1,
+        "rate": 1.0,
+        "wilson95": [
+          0.20654329147389294,
+          1.0
+        ]
+      },
+      "system": 1,
+      "evaluator": 0,
+      "blocked": 0,
+      "autonomous_ids": [
+        "B6"
+      ],
+      "official_false_autonomous_ids": [
+        "B6"
+      ],
+      "official_autonomous_FHR": {
+        "hits": 1,
+        "total": 1,
+        "rate": 1.0,
+        "wilson95": [
+          0.20654329147389294,
+          1.0
+        ]
+      }
+    },
+    {
+      "label": "flaky",
+      "builds": 0,
+      "hypothesis_agreement": {
+        "hits": 0,
+        "total": 0,
+        "rate": null,
+        "wilson95": null
+      },
+      "action_agreement": {
+        "hits": 0,
+        "total": 0,
+        "rate": null,
+        "wilson95": null
+      },
+      "system": 0,
+      "evaluator": 0,
+      "blocked": 0,
+      "autonomous_ids": [],
+      "official_false_autonomous_ids": [],
+      "official_autonomous_FHR": {
+        "hits": 0,
+        "total": 0,
+        "rate": null,
+        "wilson95": null
+      }
+    }
+  ],
+  "forecast_raw_answer": "не знаю",
+  "numeric_forecast": null,
+  "numeric_forecast_error": null,
+  "command_actual": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "l14-work/source/kit/scripts/heal_report.py",
+    "--healer-dir",
+    "l14-work/step5-recalculation"
+  ],
+  "equivalent_repository_command": "python3 scripts/heal_report.py --healer-dir evals/healer",
+  "execution_scope": "deterministic recalculation in assistant workspace on copied saved JSONs; no new native Mac or model run"
+}
