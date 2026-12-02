@@ -1,0 +1,9 @@
+{
+  "schema": "l14-six-build-calibration-intent-v1",
+  "intent_id": "l14-six-20261202-01",
+  "source_commit": "c939f4fb2e9b656692073c772912942fdfb2fe0a",
+  "labels_commit": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+  "cohort_size": 6,
+  "logical_calls": 12,
+  "provider_request_upper_bound": 48
+}
