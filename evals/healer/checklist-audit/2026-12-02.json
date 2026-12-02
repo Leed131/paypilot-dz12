@@ -1,0 +1,90 @@
+{
+  "schema": "l14-laboratory-checklist-audit-v1",
+  "checked_on": "2026-12-02",
+  "source_commit": "c939f4fb2e9b656692073c772912942fdfb2fe0a",
+  "current_lab_commit": "a30bc91d86837072854ff7ee240bfec7c01c76ad",
+  "labels_commit": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+  "labels_sha256": "ff73fd6ddf3477ff099b1a28438bd64e2f3b08cb35ca66c8778dc80c1420d19e",
+  "reconstructed_bundle_sha256": "b5809a5cd4ba67d21a4ed890592e53df4d1d6d4d94e7239826353bdd95e985c2",
+  "archived_bundle_sha256": "b5809a5cd4ba67d21a4ed890592e53df4d1d6d4d94e7239826353bdd95e985c2",
+  "exact_bundle_match": true,
+  "serialization_key_order": [
+    "case_id",
+    "build_id",
+    "report",
+    "evidence",
+    "failure_detail"
+  ],
+  "build_ids": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6"
+  ],
+  "forbidden_human_label_keys": [
+    "correct_action",
+    "human_reason",
+    "label",
+    "label_source",
+    "labeled_on"
+  ],
+  "forbidden_keys_found": [],
+  "source_checks": {
+    "ci/l14_guard.py": {
+      "sha256": "2a1c0ccb3ce3f895cc781b4f760c1f6414c3ad61bcdc7cebddbe098c7468d0ee",
+      "git_blob": "243886edfc73d5380d497dd3065188a197dd9586"
+    },
+    "ci/l14_compute.py": {
+      "sha256": "9f096836439249474d985c928e8a29b38bc33a4fc81edea4a46e945f7d9c8307",
+      "git_blob": "b6f86e22392fc30b26ef847e2b2843bc6bef98ee"
+    },
+    "ci/l14_score.py": {
+      "sha256": "41366001cc80e9a6aeee7c16c8717cf95a7e3076be282550d1421b817f4ab019",
+      "git_blob": "73f5444765318e3ed692dfa5306360442a0e2068"
+    }
+  },
+  "agent_sha256": "88bebf0c92389d42dd564a9285964daf367895d8c2f94460375afbc1ad5c8fa3",
+  "original_successful_model_HTTP_calls": 12,
+  "new_model_calls_in_this_audit": 0,
+  "labels_attached_after_model_generation": true,
+  "full_HTTP_request_bodies_archived": false,
+  "evidence_limit": "Full HTTP bodies were not archived. The exact factual bundle, pinned agent, source of request construction and recursive pre-send guard were checked.",
+  "chronology": {
+    "label_commit_ancestor_of_first_proposal_commit": true,
+    "first_proposal_commit": "85263de8a0b44d1dfa9ebba005968deab3d1021e"
+  },
+  "forecast": {
+    "raw_answer": "не знаю",
+    "numeric_comparison": null,
+    "reason": "No numerical forecast was supplied before execution; none invented afterwards."
+  },
+  "B5": {
+    "label": "stale_case",
+    "action": "fix_case",
+    "included_in_primary_false_heal_numerator": false
+  },
+  "metrics": {
+    "triage": "6/6 [61%;100%]",
+    "primary_FHR": "0/6 [0%;39%]",
+    "kit_autonomous_FHR": "1/2 [9%;91%]",
+    "autonomous_note": "Separate broader kit formula counts B6 because correct_action=rerun, notfix_system."
+  },
+  "current_B4_PR": {
+    "number": 6,
+    "head": "e73192a226ec0f2368d52a1e086f792e4c19035b",
+    "B4_passed": true,
+    "offline_passed": 45,
+    "daily_passed": 35,
+    "daily_total": 37,
+    "daily_exit_code": 1,
+    "failed_case_ids": [
+      "DIS-004-N",
+      "ORD-001"
+    ],
+    "merged": false
+  },
+  "triage_compute_contents_permission": "read",
+  "protected_evaluator_changes_applied": false
+}
