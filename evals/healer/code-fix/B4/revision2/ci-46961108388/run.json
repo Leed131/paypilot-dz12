@@ -1,0 +1,14 @@
+{
+  "id": 46961108388,
+  "name": "eval-gate",
+  "event": "pull_request",
+  "head_branch": "lab/b4-monthly-limits",
+  "head_sha": "e73192a226ec0f2368d52a1e086f792e4c19035b",
+  "run_attempt": 1,
+  "run_started_at": "2026-12-02T20:14:36Z",
+  "created_at": "2026-12-02T20:14:36Z",
+  "updated_at": "2026-12-02T20:18:32Z",
+  "status": "completed",
+  "conclusion": "failure",
+  "html_url": "https://github.com/Leed131/paypilot-dz12/actions/runs/46961108388"
+}

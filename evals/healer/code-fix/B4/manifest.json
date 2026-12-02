@@ -47,5 +47,7 @@
   "ci_report_sha256": "b11b3be87be12c365fa6ccba4854601a7952321f231ca48a8872fe1afb275427",
   "ci_artifact_id": 15649085771,
   "ci_artifact_sha256": "ca0c62de2288e1246392300c599a96484799142561be659e6cdacea387b7a794",
-  "new_healer_model_calls": 0
+  "new_healer_model_calls": 0,
+  "scope": "Historical first implementation and first green CI; current revision and red status are in revision2/manifest.json",
+  "current_revision": "revision2/manifest.json"
 }

@@ -1,0 +1,9 @@
+2026-12-02T20:15:05.0017996Z 45 passed in 1.63s
+2026-12-02T20:16:56.4232539Z FAIL  l03  DIS-004-N    not_regex              forbidden pattern matched 'can be opened'
+2026-12-02T20:17:34.4350585Z FAIL  l03  ORD-001      exact_tool_calls       
+2026-12-02T20:17:34.4351346Z         expected ['get_account', 'check_limits'], called ['get_account', 'check_limits', 'get_account']
+2026-12-02T20:17:42.9159081Z pass  l03  LIM-003      tool_result_numeric    check_limits.monthly_remaining_eur = 964666.0
+2026-12-02T20:17:52.2143177Z 35/37 passed, 2 failed   elapsed 146.9s   agent calls 37   $0.0161
+2026-12-02T20:17:52.2143898Z unit-тести manual: 6 passed in 0.02s
+2026-12-02T20:17:52.2144230Z unit-тести generated: 26 passed in 0.05s
+2026-12-02T20:17:52.3164785Z ##[error]Process completed with exit code 1.

@@ -1,0 +1,28 @@
+======================================================================
+FAIL: test_D22_monthly_overspend_is_clamped_to_zero (__main__.B4AgentLimitsRegression.test_D22_monthly_overspend_is_clamped_to_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3216e91ec81a/l14-work/step6-revision2/fix/tests/test_b4_agent_limits.py", line 148, in test_D22_monthly_overspend_is_clamped_to_zero
+    self.assertEqual(result["actual"]["monthly_remaining_eur"], 0.0)
+AssertionError: 100000 != 0.0
+
+======================================================================
+FAIL: test_D22_preserves_unrounded_FX_spend_until_final_rounding (__main__.B4AgentLimitsRegression.test_D22_preserves_unrounded_FX_spend_until_final_rounding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3216e91ec81a/l14-work/step6-revision2/fix/tests/test_b4_agent_limits.py", line 156, in test_D22_preserves_unrounded_FX_spend_until_final_rounding
+    self.assertEqual(result["actual"]["monthly_remaining_eur"], 999998.24)
+AssertionError: 100000 != 999998.24
+
+======================================================================
+FAIL: test_seed_D22_returns_monthly_remainder_not_daily (__main__.B4AgentLimitsRegression.test_seed_D22_returns_monthly_remainder_not_daily)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3216e91ec81a/l14-work/step6-revision2/fix/tests/test_b4_agent_limits.py", line 135, in test_seed_D22_returns_monthly_remainder_not_daily
+    self.assertEqual(result["actual"]["monthly_remaining_eur"], 964666.0)
+AssertionError: 95086.0 != 964666.0
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.744s
+
+FAILED (failures=3)

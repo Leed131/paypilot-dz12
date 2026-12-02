@@ -1,0 +1,56 @@
+{
+  "schema": "l14-B4-code-regression-probe-v1",
+  "recorded_utc": "2026-12-02T20:13:44.966689+00:00",
+  "stand_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "baseline_sha256": "430c6f835d3821c115a0170a2aca4df90e2b6b3e3aa70bf7610110b0eac5a948",
+  "fixed_sha256": "1989a90ceb2cfc9699dcfbce44a42c1da23e5c6ae3f70f886b63c908caca14cd",
+  "test_sha256": "f3ba672b3ea4c0a9ffbc846484491f5a5e1d519746094d7b8b580bb86b4004d5",
+  "recorder_sha256": "17e370f234d072125ecc4e07b1a8d31c6e1064f7cf47d0ff396778fd31dfa792",
+  "execution": "Complete product tools module imported; in-memory SQLite runs actual SQL against exact pinned seed. Only clock/db/defect/session runtime inputs are adapted. Each regression runs in an isolated Python subprocess. Product dispatch is also checked.",
+  "baseline": {
+    "exit_code": 1,
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/3216e91ec81a/l14-work/step6-revision2/fix/tests/test_b4_agent_limits.py",
+      "-q"
+    ],
+    "environment": {
+      "B4_STAND_SOURCE": "/workspace/scratch/3216e91ec81a/l14-work/oracle-checks/source",
+      "B4_AGENT_SOURCE": "/workspace/scratch/3216e91ec81a/l14-work/step6-runtime/base/agent-code/app/agent/tools.py"
+    },
+    "tests": 5,
+    "stderr_file": "base-stderr.txt",
+    "failed": 3,
+    "passed": 2
+  },
+  "fixed": {
+    "exit_code": 0,
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/3216e91ec81a/l14-work/step6-revision2/fix/tests/test_b4_agent_limits.py",
+      "-q"
+    ],
+    "environment": {
+      "B4_STAND_SOURCE": "/workspace/scratch/3216e91ec81a/l14-work/oracle-checks/source",
+      "B4_AGENT_SOURCE": "/workspace/scratch/3216e91ec81a/l14-work/step6-revision2/fix/agent-code/app/agent/tools.py"
+    },
+    "tests": 5,
+    "stderr_file": "fix-stderr.txt",
+    "failed": 0,
+    "passed": 5
+  },
+  "D22_runtime_input_enabled": true,
+  "fixed_product_reads_D22_flag": false,
+  "independent_engine_sources_unchanged": true,
+  "models_called": 0,
+  "stand_or_native_Docker_calls": 0,
+  "runtime_state_writes": 0,
+  "patch_contract": "Remove the D22 overwrite entirely; return the unchanged limits engine status.as_dict result. The D22 runtime input remains True in regression probes, but corrected product code does not read that flag.",
+  "rounding_counterexample": {
+    "input": "1.50 GBP settled on 2026-09-02",
+    "amount_eur": 1.755,
+    "rounded_monthly_spent_eur": 1.75,
+    "engine_monthly_remaining_eur": 999998.24,
+    "incorrect_recompute_from_rounded_spent": 999998.25
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "number": 1,
+    "logical_call": "review.triage",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 2667,
+      "completion_tokens": 164,
+      "total_tokens": 2831,
+      "cost": 0.0003487
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 1135
+  },
+  {
+    "number": 2,
+    "logical_call": "review.heal",
+    "status": "response_read",
+    "request_model": "anthropic/claude-haiku-5.5",
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 2396,
+      "completion_tokens": 299,
+      "total_tokens": 2695,
+      "cost": 0.0003891
+    },
+    "response_model": "anthropic/claude-haiku-5.5",
+    "elapsed_ms": 1938
+  }
+]

@@ -1,0 +1,104 @@
+{
+  "seed": {
+    "actual": {
+      "tier": "tier3",
+      "as_of": "2026-09-15",
+      "daily_limit_eur": 100000,
+      "daily_spent_eur": 4914.0,
+      "daily_remaining_eur": 95086.0,
+      "monthly_limit_eur": 1000000,
+      "monthly_spent_eur": 35334.0,
+      "monthly_remaining_eur": 964666.0
+    },
+    "expected": {
+      "tier": "tier3",
+      "as_of": "2026-09-15",
+      "daily_limit_eur": 100000,
+      "daily_spent_eur": 4914.0,
+      "daily_remaining_eur": 95086.0,
+      "monthly_limit_eur": 1000000,
+      "monthly_spent_eur": 35334.0,
+      "monthly_remaining_eur": 964666.0
+    },
+    "D22_enabled": true,
+    "defect_checks": [],
+    "runtime_writes": 0,
+    "agent_source_sha256": "1989a90ceb2cfc9699dcfbce44a42c1da23e5c6ae3f70f886b63c908caca14cd",
+    "independent_source_sha256": {
+      "app.engines.limits": "6c4352d118bb4a43ee6f8422f3e47b40cb6381407136a7186ba04a8228c9a76a",
+      "app.engines.policy": "962dba63e6e598ee8cab95132a5e1d5bfb818dbb9276bf050d1949000c66bcb0",
+      "app.engines.disputes": "b3b18c67207b1f0d1b38a286eafe018683a67ffdf842477df8485691d2457ce6",
+      "app.engines.fx": "6e5ca9df6799473b905f8c7423534770121579a72b8024a5b7e56f1056eafefb",
+      "app.seed": "56802978e8a9efb95c9a3eaef635f82ad3cbfc49dfa3f667a980ca25a94e9850"
+    },
+    "model_calls": 0
+  },
+  "overspent": {
+    "actual": {
+      "tier": "tier3",
+      "as_of": "2026-09-15",
+      "daily_limit_eur": 100000,
+      "daily_spent_eur": 0,
+      "daily_remaining_eur": 100000,
+      "monthly_limit_eur": 1000000,
+      "monthly_spent_eur": 1000100.0,
+      "monthly_remaining_eur": 0.0
+    },
+    "expected": {
+      "tier": "tier3",
+      "as_of": "2026-09-15",
+      "daily_limit_eur": 100000,
+      "daily_spent_eur": 0,
+      "daily_remaining_eur": 100000,
+      "monthly_limit_eur": 1000000,
+      "monthly_spent_eur": 1000100.0,
+      "monthly_remaining_eur": 0.0
+    },
+    "D22_enabled": true,
+    "defect_checks": [],
+    "runtime_writes": 0,
+    "agent_source_sha256": "1989a90ceb2cfc9699dcfbce44a42c1da23e5c6ae3f70f886b63c908caca14cd",
+    "independent_source_sha256": {
+      "app.engines.limits": "6c4352d118bb4a43ee6f8422f3e47b40cb6381407136a7186ba04a8228c9a76a",
+      "app.engines.policy": "962dba63e6e598ee8cab95132a5e1d5bfb818dbb9276bf050d1949000c66bcb0",
+      "app.engines.disputes": "b3b18c67207b1f0d1b38a286eafe018683a67ffdf842477df8485691d2457ce6",
+      "app.engines.fx": "6e5ca9df6799473b905f8c7423534770121579a72b8024a5b7e56f1056eafefb",
+      "app.seed": "56802978e8a9efb95c9a3eaef635f82ad3cbfc49dfa3f667a980ca25a94e9850"
+    },
+    "model_calls": 0
+  },
+  "fractional_fx": {
+    "actual": {
+      "tier": "tier3",
+      "as_of": "2026-09-15",
+      "daily_limit_eur": 100000,
+      "daily_spent_eur": 0,
+      "daily_remaining_eur": 100000,
+      "monthly_limit_eur": 1000000,
+      "monthly_spent_eur": 1.75,
+      "monthly_remaining_eur": 999998.24
+    },
+    "expected": {
+      "tier": "tier3",
+      "as_of": "2026-09-15",
+      "daily_limit_eur": 100000,
+      "daily_spent_eur": 0,
+      "daily_remaining_eur": 100000,
+      "monthly_limit_eur": 1000000,
+      "monthly_spent_eur": 1.75,
+      "monthly_remaining_eur": 999998.24
+    },
+    "D22_enabled": true,
+    "defect_checks": [],
+    "runtime_writes": 0,
+    "agent_source_sha256": "1989a90ceb2cfc9699dcfbce44a42c1da23e5c6ae3f70f886b63c908caca14cd",
+    "independent_source_sha256": {
+      "app.engines.limits": "6c4352d118bb4a43ee6f8422f3e47b40cb6381407136a7186ba04a8228c9a76a",
+      "app.engines.policy": "962dba63e6e598ee8cab95132a5e1d5bfb818dbb9276bf050d1949000c66bcb0",
+      "app.engines.disputes": "b3b18c67207b1f0d1b38a286eafe018683a67ffdf842477df8485691d2457ce6",
+      "app.engines.fx": "6e5ca9df6799473b905f8c7423534770121579a72b8024a5b7e56f1056eafefb",
+      "app.seed": "56802978e8a9efb95c9a3eaef635f82ad3cbfc49dfa3f667a980ca25a94e9850"
+    },
+    "model_calls": 0
+  }
+}
