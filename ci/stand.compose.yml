@@ -23,6 +23,12 @@ services:
       LANGFUSE_SECRET_KEY: ""
       TRACE_CAPTURE_CONTENT: "1"
     volumes:
+      - type: bind
+        source: ../agent-code/app/agent/tools.py
+        target: /stand/app/agent/tools.py
+        read_only: true
+        bind:
+          create_host_path: false
       - stand-data:/stand/data
       - stand-traces:/stand/traces
     healthcheck:

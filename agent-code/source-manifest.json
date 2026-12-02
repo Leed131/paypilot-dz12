@@ -1,0 +1,13 @@
+{
+  "schema": "l14-product-agent-runtime-overlay-v1",
+  "upstream_repository": "sergeytkachenko/paypilot-stand-shared",
+  "upstream_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "upstream_path": "app/agent/tools.py",
+  "baseline_sha256": "430c6f835d3821c115a0170a2aca4df90e2b6b3e3aa70bf7610110b0eac5a948",
+  "local_path": "agent-code/app/agent/tools.py",
+  "runtime_target": "/stand/app/agent/tools.py",
+  "read_only_bind": true,
+  "original_pinned_oracles": "docker-compose.yml still mounts original pinned .deps/stand/app read-only at /course/app in evaluator",
+  "scope": "Product runtime wiring only. Workflow, gate, dataset, thresholds, assertions, source pins and defect selections unchanged.",
+  "baseline_preparation_identity": "At the preparation commit only, local product module is byte-identical to the pinned source. Later repair commits are intentionally different; see the B4 regression receipt for the fixed hash."
+}
