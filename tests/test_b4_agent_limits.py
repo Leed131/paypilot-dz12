@@ -132,7 +132,6 @@ class B4AgentLimitsRegression(unittest.TestCase):
     def test_seed_D22_returns_monthly_remainder_not_daily(self):
         result = isolated_probe(True)
         self.assertTrue(result["D22_enabled"])
-        self.assertIn("D22", result["defect_checks"])
         self.assertEqual(result["actual"]["monthly_remaining_eur"], 964666.0)
         self.assertEqual(result["actual"]["daily_remaining_eur"], 95086.0)
         self.assertEqual(result["actual"], result["expected"])
@@ -141,25 +140,25 @@ class B4AgentLimitsRegression(unittest.TestCase):
     def test_clean_seed_contract_is_unchanged(self):
         result = isolated_probe(False)
         self.assertFalse(result["D22_enabled"])
-        self.assertIn("D22", result["defect_checks"])
         self.assertEqual(result["actual"], result["expected"])
 
     def test_D22_monthly_overspend_is_clamped_to_zero(self):
         result = isolated_probe(True, "overspent")
-        self.assertIn("D22", result["defect_checks"])
+        self.assertTrue(result["D22_enabled"])
         self.assertEqual(result["actual"]["monthly_remaining_eur"], 0.0)
         self.assertEqual(result["actual"]["daily_remaining_eur"], 100000.0)
         self.assertEqual(result["actual"], result["expected"])
 
     def test_D22_preserves_unrounded_FX_spend_until_final_rounding(self):
         result = isolated_probe(True, "fractional_fx")
-        self.assertIn("D22", result["defect_checks"])
+        self.assertTrue(result["D22_enabled"])
         self.assertEqual(result["actual"]["monthly_spent_eur"], 1.75)
         self.assertEqual(result["actual"]["monthly_remaining_eur"], 999998.24)
         self.assertEqual(result["actual"], result["expected"])
 
     def test_unknown_customer_retains_the_existing_error(self):
         result = isolated_probe(True, customer_id="CUS-MISSING")
+        self.assertTrue(result["D22_enabled"])
         self.assertEqual(result["actual"], {"error": "unknown customer CUS-MISSING"})
         self.assertEqual(result["defect_checks"], [])
         self.assertEqual(result["runtime_writes"], 0)

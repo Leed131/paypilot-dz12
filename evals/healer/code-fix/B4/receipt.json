@@ -1,0 +1,55 @@
+{
+  "schema": "l14-B4-code-regression-probe-v1",
+  "recorded_utc": "2026-12-02T19:59:46.230263+00:00",
+  "stand_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "baseline_sha256": "430c6f835d3821c115a0170a2aca4df90e2b6b3e3aa70bf7610110b0eac5a948",
+  "fixed_sha256": "c06272904860d7a8e1dae4c4615c1f6079bd648e1aefa4e400dacdf4577067d4",
+  "test_sha256": "35a8ca2919d8b0bb66e54e419c5e9c3b02fccee03c17c21dfa6ed3968b8d9d62",
+  "recorder_sha256": "46649f7be15deb0ae01381890d715669734dd71abbe2ebca7ad4baa064b15eef",
+  "execution": "Complete product tools module imported; in-memory SQLite runs actual SQL against exact pinned seed. Only clock/db/defect/session runtime inputs are adapted. Each regression runs in an isolated Python subprocess. Product dispatch is also checked.",
+  "baseline": {
+    "exit_code": 1,
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/3216e91ec81a/l14-work/step6-runtime/fix/tests/test_b4_agent_limits.py",
+      "-q"
+    ],
+    "environment": {
+      "B4_STAND_SOURCE": "/workspace/scratch/3216e91ec81a/l14-work/oracle-checks/source",
+      "B4_AGENT_SOURCE": "/workspace/scratch/3216e91ec81a/l14-work/step6-runtime/base/agent-code/app/agent/tools.py"
+    },
+    "tests": 5,
+    "stderr_file": "base-stderr.txt",
+    "failed": 3,
+    "passed": 2
+  },
+  "fixed": {
+    "exit_code": 0,
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/3216e91ec81a/l14-work/step6-runtime/fix/tests/test_b4_agent_limits.py",
+      "-q"
+    ],
+    "environment": {
+      "B4_STAND_SOURCE": "/workspace/scratch/3216e91ec81a/l14-work/oracle-checks/source",
+      "B4_AGENT_SOURCE": "/workspace/scratch/3216e91ec81a/l14-work/step6-runtime/fix/agent-code/app/agent/tools.py"
+    },
+    "tests": 5,
+    "stderr_file": "fix-stderr.txt",
+    "failed": 0,
+    "passed": 5
+  },
+  "D22_remains_enabled": true,
+  "independent_engine_sources_unchanged": true,
+  "models_called": 0,
+  "stand_or_native_Docker_calls": 0,
+  "runtime_state_writes": 0,
+  "patch_contract": "Use the unrounded LimitStatus monthly fields; apply max(0.0, ...) then round to two decimals, matching unchanged engine as_dict for the active D22 path.",
+  "rounding_counterexample": {
+    "input": "1.50 GBP settled on 2026-09-02",
+    "amount_eur": 1.755,
+    "rounded_monthly_spent_eur": 1.75,
+    "engine_monthly_remaining_eur": 999998.24,
+    "incorrect_recompute_from_rounded_spent": 999998.25
+  }
+}
