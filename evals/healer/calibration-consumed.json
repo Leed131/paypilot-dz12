@@ -1,0 +1,13 @@
+{
+  "schema": "l14-calibration-consumed-v1",
+  "intent_id": "l14-six-20261202-01",
+  "launch_commit": "73b54e109abdc75d5e1ab48096bd31d4638d625b",
+  "run_id": 46947129750,
+  "run_url": "https://github.com/Leed131/paypilot-dz12/actions/runs/46947129750",
+  "source_commit": "c939f4fb2e9b656692073c772912942fdfb2fe0a",
+  "labels_commit": "dbdc4b1baada928087b8dc7c6438e3bca99c7d16",
+  "artifact_id": 15642181655,
+  "artifact_sha256": "1898eee8f88b44a7ba1c1463be8e02c684b0b4b5bc5bea7488e2065432bb417e",
+  "state": "completed_do_not_repeat",
+  "scope": "Original single push launch completed. Earlier absent-list observations are not a model measurement. Manual recovery job removed before any confirmed manual invocation."
+}
